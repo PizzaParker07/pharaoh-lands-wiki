@@ -1,0 +1,1464 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pharaoh Lands Wiki</title>
+<meta name="description" content="Kingdom Two Crowns: Pharaoh Lands – adalar, görevler, binekler, ilahi eşyalar, fiyatlar. Islands, quests, mounts, divine items and prices. TR / EN.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pharaoh Lands Wiki">
+<meta property="og:description" content="Kingdom Two Crowns: Pharaoh Lands – adalar, görevler, binekler, ilahi eşyalar, fiyatlar. Islands, quests, mounts, divine items and prices. TR / EN.">
+<meta property="og:image" content="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4742120/550a07d8949512326b54b40ab5520fdb8a1d096e/header.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#121027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap">
+<style>
+html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+/* Layout: sunset hero with a sprite parade, sticky chapter bar, one reading column; island cards carry their monument as a small scene. Single dusk theme, like the game. */
+:root {
+  color-scheme: dark;
+  --night: #121027;
+  --panel: #1c1a3d;
+  --panel-2: #262451;
+  --line: #3b3878;
+  --fg: #f2ebd9;
+  --muted: #b5afd2;
+  --gold: #f5c451;
+  --turq: #4fd8ca;
+  --ember: #ff8a5c;
+  --lapis: #3558c4;
+  --ok-bg: #1d4a36; --ok-fg: #9df0c0;
+  --data-bg: #22357a; --data-fg: #bcd0ff;
+  --guess-bg: #5a4212; --guess-fg: #ffd98a;
+  --font-display: "Pixelify Sans", "Trebuchet MS", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--night); color: var(--fg); font-family: var(--font-body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--night); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+img.spr, img.px { image-rendering: pixelated; image-rendering: crisp-edges; }
+.frieze { height: 8px; background: repeating-linear-gradient(90deg, var(--gold) 0 16px, var(--turq) 16px 24px, var(--lapis) 24px 40px, var(--ember) 40px 48px); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; background:
+    radial-gradient(circle at 78% 74%, #ffe9a8 0 34px, rgba(255, 201, 120, .55) 35px 60px, transparent 120px),
+    linear-gradient(180deg, #17123a 0%, #3a1d5e 34%, #8e3a5c 60%, #e2703f 82%, #f7b955 100%); }
+.hero::before { content: ""; position: absolute; inset: 0 0 45% 0; pointer-events: none; background-image:
+    radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#fff 1px, transparent 1.5px), radial-gradient(#ffe9a8 1px, transparent 1.5px);
+  background-size: 190px 130px, 260px 170px, 330px 210px; background-position: 20px 30px, 120px 70px, 60px 110px; opacity: .55; }
+.hero .wrap { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; padding-block: 32px 0; }
+.hero-text { flex: 1 1 340px; min-width: 0; }
+.hero-logo { flex: 0 1 380px; min-width: 0; display: flex; justify-content: center; }
+.hero-logo img { width: min(100%, 400px); height: auto; filter: drop-shadow(0 6px 0 rgba(18, 16, 39, .35)); }
+.eyebrow { font-family: var(--font-display); font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1; margin: 6px 0 12px; text-wrap: balance; text-shadow: 0 4px 0 rgba(18, 16, 39, .55); }
+.lede { color: #f5e9ff; max-width: 52ch; margin: 0; text-shadow: 0 1px 0 rgba(18, 16, 39, .6); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 0.85rem; }
+.facts li { background: rgba(18, 16, 39, .62); border: 1px solid rgba(245, 196, 81, .45); padding: 3px 10px; }
+.facts b { color: var(--gold); font-weight: 600; }
+.parade { position: relative; display: flex; align-items: flex-end; justify-content: center; flex-wrap: nowrap; gap: clamp(8px, 2.4vw, 28px); padding: 22px 16px 0; overflow: hidden; min-height: 26px; }
+.parade img { flex: 0 0 auto; }
+.ground { height: 18px; background: linear-gradient(180deg, #d9a35b 0 6px, #b97f42 6px 12px, #8f5f33 12px); }
+
+/* chapter bar */
+nav.chapters { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: rgba(18, 16, 39, .96); border-bottom: 1px solid var(--line); }
+nav.chapters .wrap { display: flex; gap: 6px; flex-wrap: wrap; padding-block: 8px; }
+nav.chapters a { font-family: var(--font-display); color: var(--fg); text-decoration: none; font-size: 0.98rem; padding: 2px 10px; border: 1px solid var(--line); background: var(--panel); }
+nav.chapters a:hover, nav.chapters a:focus-visible { border-color: var(--gold); color: var(--gold); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* content */
+main { display: flex; flex-direction: column; gap: 52px; padding-block: 30px 60px; }
+section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 96px; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.9rem; line-height: 1.15; color: var(--gold); margin: 0; text-wrap: balance; }
+h2::after { content: ""; display: block; height: 6px; margin-top: 8px; background: repeating-linear-gradient(90deg, var(--gold) 0 16px, var(--turq) 16px 24px, var(--lapis) 24px 40px, var(--ember) 40px 48px); }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; margin: 6px 0 0; color: var(--turq); }
+p { margin: 0; max-width: 72ch; }
+ul, ol { margin: 0; padding-left: 1.25rem; max-width: 72ch; }
+li + li { margin-top: 4px; }
+b { color: #fff6dd; }
+.note { color: var(--muted); font-size: 0.9rem; }
+.tag { display: inline-block; font-family: var(--font-display); font-size: 0.78rem; letter-spacing: 0.03em; text-transform: uppercase; padding: 0 6px; vertical-align: 1px; white-space: nowrap; }
+.tag.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.tag.data { background: var(--data-bg); color: var(--data-fg); }
+.tag.guess { background: var(--guess-bg); color: var(--guess-fg); }
+.legend { display: flex; flex-direction: column; gap: 6px; background: var(--panel); border: 1px solid var(--line); border-left: 6px solid var(--gold); padding: 14px 16px; font-size: 0.92rem; }
+
+/* tables */
+.scroll { overflow-x: auto; border: 2px solid var(--line); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+thead th { background: var(--panel-2); color: var(--gold); font-family: var(--font-display); font-weight: 500; font-size: 1rem; white-space: nowrap; border-bottom: 2px solid var(--gold); }
+tbody tr:nth-child(even) td { background: rgba(255, 255, 255, .025); }
+tbody tr:last-child td { border-bottom: 0; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+td:first-child { font-weight: 600; white-space: nowrap; color: #fff6dd; }
+td .spr { display: block; margin-bottom: 6px; }
+.ic { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-left: 3px; background: center / contain no-repeat; image-rendering: pixelated; }
+.ic.coin { background-image: url(img/coin.png); }
+.ic.gem { background-image: url(img/gem.png); }
+.no-art .ic.coin { background: var(--gold); border-radius: 50%; box-shadow: inset 0 0 0 2px #b9862a; }
+.no-art .ic.gem { background: var(--turq); transform: rotate(45deg) scale(.72); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* island route + cards */
+.route { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 4px 0; padding: 0; list-style: none; }
+.route li { margin: 0; }
+.route a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px; text-decoration: none; color: var(--fg); background: var(--panel); border: 2px solid var(--line); border-bottom: 6px solid var(--c); text-align: center; height: 100%; }
+.route a:hover, .route a:focus-visible { border-color: var(--c); }
+.route .n { font-family: var(--font-display); font-size: 1.5rem; line-height: 1; color: var(--c); }
+.route .g { font-size: 0.78rem; line-height: 1.2; overflow-wrap: anywhere; }
+.islands { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
+.island { background: var(--panel); border: 2px solid var(--line); border-top: 6px solid var(--c); display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 96px; }
+.island > header { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px 8px; }
+.island .letter { font-family: var(--font-display); font-size: 1.7rem; line-height: 1; color: var(--c); }
+.island h3 { margin: 0; color: var(--fg); }
+.scene { height: 150px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; padding: 12px 12px 0; background: linear-gradient(180deg, #221a52 0%, #6c2f5f 45%, #d96a3f 82%, #f4b057 100%); border-block: 1px solid var(--line); }
+.scene img { max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; }
+.island dl { display: grid; grid-template-columns: minmax(96px, 128px) 1fr; gap: 6px 14px; margin: 0; padding: 14px 16px 16px; font-size: 0.93rem; }
+.island dt { font-family: var(--font-display); color: var(--c); }
+.island dd { margin: 0; min-width: 0; }
+[id$="ada-a"], .route li:nth-child(1) a { --c: #f5c451; }
+[id$="ada-b"], .route li:nth-child(2) a { --c: #ff8a5c; }
+[id$="ada-c"], .route li:nth-child(3) a { --c: #6fd28a; }
+[id$="ada-d"], .route li:nth-child(4) a { --c: #e2b872; }
+[id$="ada-e"], .route li:nth-child(5) a { --c: #4fd8ca; }
+[id$="ada-f"], .route li:nth-child(6) a { --c: #a493ff; }
+[id$="ada-g"], .route li:nth-child(7) a { --c: #ef5f78; }
+
+/* oracle callout, spoilers */
+.callout { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; background: var(--panel); border: 2px solid var(--line); border-left: 6px solid var(--ember); padding: 14px 16px; }
+.callout .art { flex: 0 0 auto; display: flex; align-items: flex-end; gap: 10px; }
+.callout .txt { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+details { border: 2px dashed var(--line); padding: 8px 12px; background: var(--panel); }
+details summary { cursor: pointer; font-family: var(--font-display); font-size: 1.05rem; color: var(--gold); }
+details[open] summary { margin-bottom: 8px; }
+details ol, details ul, details p { font-size: 0.94rem; }
+footer { border-top: 1px solid var(--line); padding-block: 20px 36px; color: var(--muted); font-size: 0.85rem; }
+footer a { color: var(--turq); }
+@media (max-width: 620px) {
+  .route { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .island dl { grid-template-columns: 1fr; gap: 0; }
+  .island dt { margin-top: 8px; }
+  h2 { font-size: 1.6rem; }
+}
+
+/* language switch: Turkish is the default until the script sets data-lang */
+[data-l="en"] { display: none !important; }
+:root[data-lang="en"] [data-l="en"] { display: revert !important; }
+:root[data-lang="en"] [data-l="tr"] { display: none !important; }
+.langsw { display: inline-flex; margin-bottom: 14px; border: 2px solid var(--gold); }
+.langsw button { font-family: var(--font-display); font-size: 1rem; line-height: 1; padding: 6px 12px; border: 0; background: rgba(18, 16, 39, .7); color: var(--fg); cursor: pointer; }
+.langsw button[aria-pressed="true"] { background: var(--gold); color: #1b1440; }
+.langsw button:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+.hero-logo img { image-rendering: auto; }
+
+/* Steam screenshots (only shown where local game art is not available) */
+.shots { padding-block: 22px 0; display: flex; flex-direction: column; gap: 8px; }
+.shots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+.shots-grid a { display: block; border: 2px solid var(--line); background: var(--panel); }
+.shots-grid a:hover, .shots-grid a:focus-visible { border-color: var(--gold); }
+.shots-grid img { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <div class="langsw" role="group" aria-label="Dil / Language">
+        <button type="button" id="lang-tr" data-set-lang="tr" aria-pressed="true">Türkçe</button>
+        <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
+      <div class="eyebrow"><span data-l="tr">Kingdom Two Crowns · oyuncu wikisi</span><span data-l="en">Kingdom Two Crowns · player wiki</span></div>
+      <h1>Pharaoh Lands Wiki</h1>
+      <p class="lede"><span data-l="tr">Yedi ada, yedi tanrı görevi, dört ilahi eşya, sekiz binek ve yeni sancak sistemi. Hepsi tek sayfada.</span><span data-l="en">Seven islands, seven god quests, four divine items, eight mounts and the new banner system. All on one page.</span></p>
+      <ul class="facts">
+        <li><b><span data-l="tr">Çıkış</span><span data-l="en">Released</span></b> <span data-l="tr">1 Aralık 2026</span><span data-l="en">1 December 2026</span></li>
+        <li><b><span data-l="tr">Sürüm</span><span data-l="en">Version</span></b> 2.4.6</li>
+        <li><b><span data-l="tr">Yapım</span><span data-l="en">By</span></b> Aurora Punks · Raw Fury</li>
+      </ul>
+    </div>
+    <div class="hero-logo art"><img src="img/logo.png" alt="Kingdom Two Crowns: Pharaoh Lands" width="400" height="224" onerror="if(!this.dataset.f){this.dataset.f=1;this.removeAttribute('width');this.removeAttribute('height');this.src='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4742120/550a07d8949512326b54b40ab5520fdb8a1d096e/header.jpg'}else{this.closest('.art').remove()}"></div>
+  </div>
+  <div class="parade" aria-hidden="true">
+    <img class="spr" data-mh="70" data-mw="150" src="img/pharaoh.png" alt="" onerror="this.remove()">
+    <img class="spr" data-mh="90" data-mw="150" src="img/camel.png" alt="" onerror="this.remove()">
+    <img class="spr" data-mh="70" data-mw="150" src="img/scarab.png" alt="" onerror="this.remove()">
+    <img class="spr" data-mh="70" data-mw="170" src="img/blackcat.png" alt="" onerror="this.remove()">
+    <img class="spr" data-mh="70" data-mw="180" src="img/chariot.png" alt="" onerror="this.remove()">
+    <img class="spr" data-mh="90" data-mw="110" src="img/skeletonhorse.png" alt="" onerror="this.remove()">
+    <img class="spr" data-mh="70" data-mw="150" src="img/queen.png" alt="" onerror="this.remove()">
+  </div>
+  <div class="ground"></div>
+  <div class="frieze"></div>
+</header>
+
+<div class="shots wrap" id="shots" hidden>
+  <div class="shots-grid">
+    <a href="https://store.steampowered.com/app/4742120/"><img data-src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4742120/8d35647a49a2b0939fd6796596c706c49be8c616/ss_8d35647a49a2b0939fd6796596c706c49be8c616.600x338.jpg" alt="" width="600" height="338"></a>
+    <a href="https://store.steampowered.com/app/4742120/"><img data-src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4742120/8444fccf638abd2001250c94e77a947738763ff6/ss_8444fccf638abd2001250c94e77a947738763ff6.600x338.jpg" alt="" width="600" height="338"></a>
+    <a href="https://store.steampowered.com/app/4742120/"><img data-src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4742120/12bd73d9f8ce1f4b1ece1ca7dd3401239bfdd622/ss_12bd73d9f8ce1f4b1ece1ca7dd3401239bfdd622.600x338.jpg" alt="" width="600" height="338"></a>
+    <a href="https://store.steampowered.com/app/4742120/"><img data-src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4742120/2092654f24689275ee5d3f9ca8f364d3dda7c45d/ss_2092654f24689275ee5d3f9ca8f364d3dda7c45d.600x338.jpg" alt="" width="600" height="338"></a>
+  </div>
+  <p class="note"><span data-l="tr">Ekran görüntüleri Steam mağaza sayfasından yüklenir.</span><span data-l="en">Screenshots load from the Steam store page.</span></p>
+</div>
+
+<div data-l="tr" lang="tr">
+<nav class="chapters" aria-label="Bölümler">
+  <div class="wrap">
+    <a href="#adalar">Adalar</a>
+    <a href="#gorevler">Görevler</a>
+    <a href="#esyalar">İlahi eşyalar</a>
+    <a href="#binekler">Binekler</a>
+    <a href="#sancak">Sancak</a>
+    <a href="#hermitler">Hermitler</a>
+    <a href="#guclendirmeler">Güçlendirmeler</a>
+    <a href="#fiyatlar">Fiyatlar</a>
+    <a href="#birimler">Birimler</a>
+    <a href="#dusmanlar">Düşmanlar</a>
+    <a href="#dunya">Dünya</a>
+    <a href="#basarimlar">Başarımlar</a>
+    <a href="#bilinmeyenler">Eksikler</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<main>
+
+<section id="guven">
+  <div class="legend">
+    <div><span class="tag ok">Resmî</span> Steam duyurusunda ya da oyunun kendi ipucu / başarım metninde yazıyor.</div>
+    <div><span class="tag data">Veri</span> Oyunun 2.4.6 sürüm dosyalarından ve kodundan okundu (ada dizilimleri, fiyatlar, yetenek sayıları). Oyunda tek tek denenmedi.</div>
+    <div><span class="tag guess">Tahmin</span> Veriden yapılan çıkarım. Yanlış olabilir, oynadıkça düzeltilmeli.</div>
+    <div class="note">Fiyatlar, hızlar ve süreler oyunun 2.4.6 sürüm dosyalarındaki kayıtlardan okundu; her sayının neye ait olduğu oyun kodundaki alan adlarıyla eşleştirildi. Yine de hiçbiri oyunda tek tek denenmedi, yanlış gördüğün olursa haber ver. Yapıların haritadaki tam konumu her oyunda değişir. Bulmaca çözümleri kapalı kutularda duruyor, sürprizi bozmak istemezsen açma.</div>
+  </div>
+</section>
+
+<section id="adalar">
+  <h2>Adalar: nerede ne var</h2>
+  <p>Seferde yedi ada var ve her biri bir tanrıya (ya da tanrı çiftine) ayrılmış. Aşağıdaki tablo her adanın sabit içeriğini gösterir. Orman, açıklık ve köprülerin yeri her oyunda rastgele dizilir, ama listelenen yapılar o adada mutlaka bulunur. <span class="tag data">Veri</span></p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Ada</th><th>Tanrı / görev</th><th>Binek</th><th>Hermit</th><th>Heykel</th><th>Portal</th><th>Mücevher sandığı</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A · 1. ada</td><td>Ra</td><td>Savaş atı (Warhorse)</td><td>Seyis (Horsekeeper)</td><td>Okçu</td><td class="num">yok*</td><td class="num">1</td></tr>
+        <tr><td>B · 2. ada</td><td>Bata (boğa)</td><td>Deve</td><td>Borazan (Horn)</td><td>Kargıcı</td><td class="num">2</td><td class="num">1</td></tr>
+        <tr><td>C · 3. ada</td><td>Sobek</td><td>Timsah</td><td>Fırıncı (Baker)</td><td>Çiftçi</td><td class="num">4</td><td class="num">3</td></tr>
+        <tr><td>D · 4. ada</td><td>Sfenks</td><td>Mısır savaş arabası + köpek</td><td>Balista</td><td>İşçi</td><td class="num">4</td><td class="num">3</td></tr>
+        <tr><td>E · 5. ada</td><td>Osiris ve İsis</td><td>Bokböceği (Scarab)</td><td>Yıkımcı (Demolisher) · yeni</td><td>Mızrak atıcı · yeni</td><td class="num">5</td><td class="num">3</td></tr>
+        <tr><td>F · 6. ada</td><td>Anubis ve Apesh</td><td>Büyük kara kedi</td><td>Şövalye (Knight)</td><td>Şövalye</td><td class="num">6</td><td class="num">3</td></tr>
+        <tr><td>G · 7. ada</td><td>Set (final)</td><td>Akrep + iskelet at</td><td>Ateş (Fire)</td><td>yok</td><td class="num">6</td><td class="num">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">* A adasının kaydında normal portal yok; Greed'in o adada nereden geldiği oyunda doğrulanmadı.</p>
+
+  <ol class="route" aria-label="Ada sırası">
+    <li><a href="#ada-a"><span class="n">1</span><span class="g">Ra</span></a></li>
+    <li><a href="#ada-b"><span class="n">2</span><span class="g">Bata</span></a></li>
+    <li><a href="#ada-c"><span class="n">3</span><span class="g">Sobek</span></a></li>
+    <li><a href="#ada-d"><span class="n">4</span><span class="g">Sfenks</span></a></li>
+    <li><a href="#ada-e"><span class="n">5</span><span class="g">Osiris ve İsis</span></a></li>
+    <li><a href="#ada-f"><span class="n">6</span><span class="g">Anubis ve Apesh</span></a></li>
+    <li><a href="#ada-g"><span class="n">7</span><span class="g">Set</span></a></li>
+  </ol>
+  <div class="islands">
+    <article class="island" id="ada-a">
+      <header><span class="letter">A</span><h3>Ra adası (başlangıç)</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_ra.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Görev</dt><dd>Ra'nın tapınağını onar, gündüz-gece dengesini geri getir.</dd>
+        <dt>Özel yapılar</dt><dd>Ra tapınak alanı, 2 Ra aynası, 1 Ra heykeli (idol)</dd>
+        <dt>Ödül</dt><dd>Ra'nın Asası (Staff of Ra)</dd>
+        <dt>Binek</dt><dd>Savaş atı</dd>
+        <dt>Hermit</dt><dd>Seyis (Horsekeeper)</dd>
+        <dt>Diğer</dt><dd>Okçu heykeli, tüccar, tekne enkazı, 3 altın sandığı, 1 mücevher sandığı, 2 dilenci kampı. İki ucu da kumsal, mağara yok. Kediler de bu adada.</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-b">
+      <header><span class="letter">B</span><h3>Bata adası</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_bata.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Görev</dt><dd>Dev boğa Bata'yı koru ya da öldür. DLC'nin sonuçları olan büyük seçimi burada.</dd>
+        <dt>Özel yapılar</dt><dd>Bata'nın ağılı, yeniden dikilecek iki taş sütun</dd>
+        <dt>Ödül</dt><dd>Korursan Anubis'in Kırbacı ağılda belirir. Öldürürsen 60 altın düşer ama Anubis'in laneti başlar.</dd>
+        <dt>Binek</dt><dd>Deve</dd>
+        <dt>Hermit</dt><dd>Borazan (Horn)</dd>
+        <dt>Diğer</dt><dd>Kâhin (Oracle), tüccar, 2 portal, 3 altın sandığı, 1 mücevher sandığı, 3 dilenci kampı. Kargıcı heykeli de burada.</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-c">
+      <header><span class="letter">C</span><h3>Sobek adası</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_sobek.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Görev</dt><dd>Çamura batmış üç sütunu kaldır, kanallara yeniden su ver.</dd>
+        <dt>Özel yapılar</dt><dd>Sobek sunağı (orta, sol, sağ) ve 3 batık sütun</dd>
+        <dt>Ödül</dt><dd>Khonsu'nun Asası (Scepter of Khonsu), yükselen sunakta belirir</dd>
+        <dt>Binek</dt><dd>Timsah</dd>
+        <dt>Hermit</dt><dd>Fırıncı (Baker)</dd>
+        <dt>Taş ocağı</dt><dd>Bu adada ya da 4. adada. Seferde tek bir taş ocağı var ve ikisinden birine rastgele düşüyor.</dd>
+        <dt>Diğer</dt><dd>Kâhin, çiftçi heykeli, tüccar, 4 portal, 2 altın sandığı, 3 mücevher sandığı, 3 dilenci kampı</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-d">
+      <header><span class="letter">D</span><h3>Sfenks adası</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_sphinx.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Görev</dt><dd>Üç yaş heykelini bul, bilmeceyi çöz, kızıl ay gecesinden sağ çık.</dd>
+        <dt>Özel yapılar</dt><dd>Sfenks bulmaca alanı, 3 kaide, etrafa dağılmış 3 idol</dd>
+        <dt>Binek</dt><dd>Mısır savaş arabası (Chariot). Ayrıca köpek bu adada.</dd>
+        <dt>Hermit</dt><dd>Balista</dd>
+        <dt>Taş ocağı</dt><dd>Bu adada ya da 3. adada (3. adada çıkmadıysa burada).</dd>
+        <dt>Diğer</dt><dd>Greed pazarı (Greed Marketplace), kâhin, işçi heykeli, tüccar, 4 portal, 3 altın sandığı, 3 mücevher sandığı, 3 dilenci kampı</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-e">
+      <header><span class="letter">E</span><h3>Osiris ve İsis adası</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_osiris.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Görev</dt><dd>Ayrı düşmüş iki tanrının heykelini bulup aynı sunakta kavuştur.</dd>
+        <dt>Özel yapılar</dt><dd>Osiris-İsis sunağı, Osiris'in tutulduğu sol uçurum mağarası, İsis'in battığı Greed bataklığı</dd>
+        <dt>Binek</dt><dd>Bokböceği (Scarab)</dd>
+        <dt>Hermit</dt><dd>Yıkımcı (Demolisher), bu DLC ile gelen yeni hermit</dd>
+        <dt>Diğer</dt><dd>Mızrak atıcı heykeli (yeni), Hathor'un para kesesi, kâhin, 5 portal, 2 altın sandığı, 3 mücevher sandığı, 4 dilenci kampı, kediler. Tüccar yok.</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-f">
+      <header><span class="letter">F</span><h3>Anubis ve Apesh adası</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_anubis.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Görev</dt><dd>Kaplumbağa tanrı Apesh'i yen, mağarasını yık.</dd>
+        <dt>Özel yapılar</dt><dd>Anubis heykeli / tapınağı (kutsama ve Kırbaç burada), sağ uçurumda Apesh'in mağarası</dd>
+        <dt>Ödül</dt><dd>Bata'yı koruduysan Anubis heykelinde günlük kutsama (1 altın ver, 4 altın al). Bata'yı öldürdüysen, Apesh'i yenip mağarasını yıkınca Kırbaç heykelde 10 altına satılır.</dd>
+        <dt>Binek</dt><dd>Büyük kara kedi</dd>
+        <dt>Hermit</dt><dd>Şövalye (Knight)</dd>
+        <dt>Demir madeni</dt><dd>Bu adada, sabit.</dd>
+        <dt>Diğer</dt><dd>Şövalye heykeli, kâhin, 6 portal, 3 mücevher sandığı, 4 dilenci kampı. Altın sandığı ve tüccar yok.</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-g">
+      <header><span class="letter">G</span><h3>Set adası (final)</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_set.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Görev</dt><dd>Ölüler Kitabı'nı tamamla, Duat anahtarını çöz, Set'i lahde kapat.</dd>
+        <dt>Özel yapılar</dt><dd>Duat Anahtarı bulmacası, 4 Duat Taşı, Ölüler Kaidesi, Set'in mezarı (iki uçta uçurum, uzun mağara)</dd>
+        <dt>Ödül</dt><dd>Ölüler Kitabı (Book of the Dead) burada tamamlanır</dd>
+        <dt>Binek</dt><dd>Akrep ve iskelet at</dd>
+        <dt>Hermit</dt><dd>Ateş (Fire)</dd>
+        <dt>Diğer</dt><dd>Kâhin, 6 portal, 3 mücevher sandığı, 4 dilenci kampı. Tüccar, altın sandığı ve kumsal yok. En geniş ada.</dd>
+      </dl>
+    </article>
+  </div>
+  <h3>Taş ve demir: teknoloji nerede</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Teknoloji</th><th>Ada</th><th>Açma</th><th>Not</th></tr></thead>
+      <tbody>
+        <tr><td>Taş (taş ocağı)</td><td>3. ada (Sobek) ya da 4. ada (Sfenks)</td><td class="num">10 altın</td><td>Seferde tek bir taş ocağı var; iki adanın ortak havuzundan birine rastgele yerleşiyor. 3. adada bulamazsan 4. adadadır.</td></tr>
+        <tr><td>Demir (maden)</td><td>6. ada (Anubis ve Apesh)</td><td class="num">20 altın</td><td>Her seferde aynı adada.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">1., 2., 5. ve 7. adalarda taş ocağı ya da maden yok. Ada kayıtları ve "Egypt_Shared_Tech" ortak havuzu <span class="tag data">Veri</span>.</p>
+
+  <p class="note">Ada genişlikleri veride sırayla 250, 300, 350, 400, 550, 500, 600 birim. Yani 5. ada 6. adadan daha uzun, final adası en uzunu. <span class="tag data">Veri</span></p>
+</section>
+
+<section id="gorevler">
+  <h2>Tanrı görevleri</h2>
+  <p>Her adadaki kâhine (Oracle) altın verince sıradaki adımı şiirle söyler. Aşağıdaki özetler o ipuçlarından çıkarıldı. <span class="tag ok">Resmî</span></p>
+
+  <div class="callout">
+    <div class="art"><img class="spr" data-mw="70" data-mh="64" src="img/oracle_ghost.png" alt="" loading="lazy" onerror="this.remove()"><img class="spr" data-mw="140" data-mh="80" src="img/oracle.png" alt="Kâhin sunağı" loading="lazy" onerror="this.remove()"></div>
+    <div class="txt">
+      <b>Kâhin ateşi: "1 altınlık yer" bu</b>
+      <span>Ateşli sunağa 1 altın verince ekranda iki satırlık bir şiir çıkar. Bu, o an yapman gereken görev adımının ipucudur; adım değişince şiir de değişir. İstediğin kadar sorabilirsin.</span>
+      <span class="note">"Gündüz uzun bir geceyle boğuluyor, güneş tanrısı ışığını geri alana dek" anlamındaki ipucu Ra görevinin bitmediğini söyler: 1. adadaki tapınağa iki aynayı ve idolü yerleştirmen gerekiyor. Bitene kadar geceler bütün adalarda uzun kalır.</span>
+    </div>
+  </div>
+
+  <h3>A · Ra: gündüzü geri getir</h3>
+  <p>Sefer başında geceler uzun, gündüzler kısa. Ra onarılana kadar bu böyle sürer.</p>
+  <details>
+    <summary>Çözümü göster</summary>
+    <ol>
+      <li>Adada ışığı yakalayan iki aynayı (Mirror of Ra) bul ve tapınağa yerleştir.</li>
+      <li>Taştan oyulmuş Ra idolünü bulup yerine koy.</li>
+      <li>Aynalar ve idol yerindeyken güneşin doğmasını bekle. Işık huzmesi tapınağı aydınlatınca görev biter.</li>
+      <li>Gündüz-gece dengesi düzelir ve Ra'nın Asası verilir.</li>
+    </ol>
+  </details>
+
+  <h3>B · Bata: kutsama mı, kanlı altın mı?</h3>
+  <div class="art"><img class="spr" data-mw="204" data-mh="150" src="img/bata.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <p>Dev boğa sakin sakin otlar. Karar senin, ve aynı seferde ikisini birden yapamazsın.</p>
+  <details>
+    <summary>İki yolu göster</summary>
+    <ul>
+      <li><b>Koru:</b> İki taş sütunu yeniden dik, her biri 20 altın (toplam 40). Biri yetmez, ikisi de gerekir. Bata korunur, Anubis seni kutsar ve Anubis'in Kırbacı ağılda belirir (almak 1 altın). Sütuna para verdikten sonra saldırma seçeneği kilitlenir.</li>
+      <li><b>Öldür:</b> Bata'nın 40 canı var. Yeterince hasar verirsen öfkelenir, askerleri iter ve surlara vurur. Ölünce 60 altın düşer ama Anubis'in Gazabı başlar: Anubis savaşçıları üzerine gelir. Laneti bitirmek için 6. adadaki bütün Greed'i temizlemen gerekir. Kırbaç ise Apesh'i yenip mağarasını yıktıktan sonra Anubis heykelinden 10 altına alınır.</li>
+      <li>Vurmaya başlayıp bırakırsan bir süre sonra yeniden sakinleşir.</li>
+    </ul>
+    <h3>Hangisini seçmeli?</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th>Koru</th><th>Öldür</th></tr></thead>
+        <tbody>
+          <tr><td>Altın</td><td>40 altın harcarsın (2 sütun × 20)</td><td>60 altın kazanırsın</td></tr>
+          <tr><td>Kırbaç</td><td>Hemen ağılda belirir, almak 1 altın</td><td>Ancak 6. adada Apesh'i yenip mağarasını yıkınca, Anubis heykelinden 10 altına</td></tr>
+          <tr><td>Sonrası</td><td>Anubis kutsaması: 6. adadaki heykelde günde bir kez 1 altın ver, 4 altın al</td><td>Anubis'in laneti: 6. ada temizlenene kadar Anubis savaşçıları (10 can) üzerine gelir</td></tr>
+          <tr><td>Risk</td><td>Yok</td><td>Bata 40 can; öfkelenince askerleri iter, surlara vurur</td></tr>
+          <tr><td>Başarım</td><td>Divine Inheritance</td><td>The Price of Blood</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Öneri: ilk seferde koru.</b> Aradaki fark 100 altın ama lanet dört ada boyunca sur ve asker kaybıyla bunu fazlasıyla geri alır. Kırbacı erken almak sancağı güçlendirir (3 mızrak atıcı) ve 6. adada Apesh'i şaha kaldırmak için de o gerekir. Öldürmeyi, öteki başarımı almak için ikinci bir sefere bırak. Karar geri alınmaz: sütuna para verdiğin an saldırı kilitlenir.</p>
+  </details>
+
+  <h3>C · Sobek: kanalları doldur</h3>
+  <details>
+    <summary>Çözümü göster</summary>
+    <ol>
+      <li>Çamura batmış üç sütunu (sunağı) sırayla kaldır, her biri 10 altın (toplam 30).</li>
+      <li>Üçü de kalkınca kanallara su dolar ve su yolları onarılmış olur.</li>
+      <li>Yükselen sunakta Khonsu'nun Asası belirir, 1 altınla alırsın.</li>
+    </ol>
+    <p class="note">Suyun geri gelmesinin kuraklığı ya da çiftlikleri nasıl etkilediği henüz doğrulanmadı.</p>
+  </details>
+
+  <h3>D · Sfenks: üç yaş bilmecesi</h3>
+  <details>
+    <summary>Çözümü göster</summary>
+    <ol>
+      <li>Adada üç taş idol var: emekleyen bebek, iki ayak üstünde duran figür, bastonla yürüyen figür.</li>
+      <li>Aynı anda yalnızca bir idol taşıyabilirsin. Birini koymadan diğerini alamazsın.</li>
+      <li>İdolleri kaidelere yaş sırasıyla diz: sabah (bebek), öğle (yetişkin), akşam (bastonlu yaşlı).</li>
+      <li>Bilmece çözülünce kızıl ay başlar ve Greed'in bozduğu Sfenks uyanır. Geceyi atlat.</li>
+      <li>Sabah bulmaca alanına geri dön ve yenilenmiş heykele bak. Görev böyle kapanır.</li>
+    </ol>
+  </details>
+
+  <h3>E · Osiris ve İsis: ayrılanları kavuştur</h3>
+  <details>
+    <summary>Çözümü göster</summary>
+    <ol>
+      <li><b>Osiris:</b> Sol uçurumdaki mağarada tutuluyor. Mağara portalını yık, heykeli al.</li>
+      <li><b>İsis:</b> İdolü Greed bataklığına batmış. Çekip çıkardığın anda krallığına baskın gelir, önce savunmanı güçlendir.</li>
+      <li>İki heykeli de sunaktaki kaidelerine koy.</li>
+    </ol>
+    <p class="note">Sırası serbest. Önce İsis'i alıp sonra mağarayı yıkabilirsin.</p>
+  </details>
+
+  <h3>F · Anubis ve Apesh: kabuğu kır</h3>
+  <details>
+    <summary>Çözümü göster</summary>
+    <ul>
+      <li>Apesh sağ uçurumdaki mağarasından çıkıp surlarına saldırır, bir süre sonra geri döner.</li>
+      <li>Kabuğu sıradan vuruşları savuşturur. Zırhını mızrak ve okla delersin: mızrak atıcılar, kargıcılar, okçular.</li>
+      <li>Apesh çakallardan korkar. Anubis savaşçıları yanındayken şaha kalkar ve boğazını açar, asıl hasarı o an verirsin. Savaşçıları Anubis'in Kırbacı çağırır.</li>
+      <li>Apesh ölünce mağarasını da yık.</li>
+      <li>Bata'yı koruduysan Anubis heykelinde günde bir kez kutsama alırsın (1 altın ver, 4 altın al).</li>
+      <li>Bata'yı öldürdüysen lanet adadaki Greed temizlenince kalkar; Apesh ölüp mağarası yıkılınca da Kırbaç heykelde 10 altına satılmaya başlar.</li>
+    </ul>
+  </details>
+
+  <h3>G · Set: kaosu lahde kapat</h3>
+  <details>
+    <summary>Çözümü göster</summary>
+    <ol>
+      <li>Ölüler Kitabı'nın 5 kayıp sayfasını topla. Sayfalar kutsal noktalarda açılıyor, son sayfa bu adadaki mağara portalı kapanınca çıkıyor.</li>
+      <li>Kitabı Ölüler Kaidesi'nde tamamla (kaidede 5 sayfa göstergesi var), 1 altınla al.</li>
+      <li>Kitabı dört Duat Taşı'nın yanında kullan. Taşlar gizli sembollerini gösterir.</li>
+      <li>Duat Anahtarı'nda 4 kadran var, her birinde 4 sembol. Kadranı bir kademe çevirmek 1 altın. Taşlardaki sembollere göre diz; doğru dizilince dev mekanizma açılır. Bu bulmaca çözülmeden adanın portalı Greed çıkarmaz.</li>
+      <li>Duat'a (ölüler diyarı) girersin. Kum fırtınası ve Set'in nefesi seni geri iter.</li>
+      <li>Bomba yerine taş lahit yaptır, lahdi koruyarak mezarın derinine taşı ve Set'i içine kilitle.</li>
+      <li>Kalan Greed'i de temizlersen sefer tamamlanır.</li>
+    </ol>
+  </details>
+</section>
+
+<section id="esyalar">
+  <h2>İlahi eşyalar</h2>
+  <p>Dört eşya var. Her biri hükümdarın kullandığı bir yetenek verir, ayrıca sancakla yanında götürdüğün birlikleri değiştirir. Eşyayı kullandığında yakındaki dilenciler korkar. Ödül olarak belirdiklerinde yerden almak 1 altın.</p>
+  <div class="art"><img class="spr" data-mw="440" data-mh="250" src="img/shop_item_bg.png" alt="Eşya değiştirme dükkânı: kayaya oyulmuş, dört figürlü taş kabartma" loading="lazy" onerror="this.remove()"></div>
+  <p><b>Eşyayı başka adada almak:</b> Bir eşyayı bir kez açtıysan geri dönmen gerekmez. Krallığındaki eşya değiştirme dükkânında (yukarıdaki kayaya oyulmuş dört figürlü kabartma) 5 altın ödeyerek açtığın eşyalar arasında geçiş yaparsın (eşyasız, Asa, Khonsu Asası, Kırbaç, Kitap). <span class="tag data">Veri</span></p>
+  <p><b>Dükkân ne zaman çıkar:</b> Kale seviyesine bağlı değil. Oyunun kodunda iki koşul var: sefer boyunca en az bir ilahi eşya açmış olmalısın ve krallığında, en az birinci seviye bir surun iç tarafında, dükkânın sığacağı boş bir yer bulunmalı. Sur olmayan (ya da surun dışında kalan) yere konmuyor. Yer yoksa dışarıya yeni bir sur dikip içeride alan aç; dükkân iskele olarak belirir ve işçiler tamamlar. Aynı "surun içinde yer" kuralı tırpan ve kargı dükkânı için de geçerli; yay, çekiç ve mızrak dükkânı sur istemez. <span class="tag data">Veri</span></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Eşya</th><th>Yetenek</th><th>Bekleme</th><th>Sayılar</th><th>Nereden</th></tr></thead>
+      <tbody>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_staff.png" alt="" loading="lazy" onerror="this.remove()">Ra'nın Asası<br>Staff of Ra</td><td>Güneş ışınları gönderir, vurduğu Greed'i tutuşturur. <span class="tag ok">Resmî</span></td><td class="num">20 sn</td><td>6 ışın, menzil 16 birim. Işının kendi hasarı 0; vurduğunu tutuşturur, hasarı ateş verir.</td><td>A adası, Ra görevinin ödülü</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_sceptre.png" alt="" loading="lazy" onerror="this.remove()">Khonsu'nun Asası<br>Scepter of Khonsu</td><td>Birliklerini başka bir noktaya taşır. <span class="tag ok">Resmî</span> Norse Lands'teki Heimdall borusuyla aynı düzenek: bir portal bırakırsın, sonra ikincisini; ikisi arasında geçiş açılır.</td><td class="num">1 sn</td><td>Aynı anda 2 portal (giriş + çıkış).</td><td>C adası, Sobek görevinin ödülü</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_flail.png" alt="" loading="lazy" onerror="this.remove()">Anubis'in Kırbacı<br>Flail of Anubis</td><td>Kumdan Anubis savaşçıları çağırır, senin için dövüşürler. Apesh'i şaha kaldırır. <span class="tag ok">Resmî</span></td><td class="num">80 sn</td><td>4 savaşçı, her biri 14 can, 25 sn kalırlar.</td><td>B adası, Bata'yı korursan ağılda. Bata'yı öldürdüysen F adasında, Apesh'i yenip mağarasını yıktıktan sonra Anubis heykelinden 10 altın.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_book.png" alt="" loading="lazy" onerror="this.remove()">Ölüler Kitabı<br>Book of the Dead</td><td>Öbür dünyadan eller çağırır, düşmanları olduğu yerde tutar (Olympus'taki Medusa kalkanının taşlaştırması gibi). Duat Taşları'nın sembollerini de bu açar. <span class="tag ok">Resmî</span></td><td class="num">25 sn</td><td>Menzil 8 birim, tutma süresi 40 sn, aynı anda en çok 40 hedef. Taş katmanının 6 canı var: tutulan düşman o kadar darbe alınca serbest kalır.</td><td>G adası, 5 sayfa toplanıp Ölüler Kaidesi'nde birleştirilir</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Bekleme süreleri ve sayılar <span class="tag data">Veri</span> (alan adları oyun kodundan doğrulandı). Üç eşya eski içeriklerin düzeneklerini yeniden kullanıyor: Kırbaç Hel'in başını, Kitap Medusa kalkanını, Khonsu'nun Asası Heimdall borusunu.</p>
+</section>
+
+<section id="binekler">
+  <h2>Binekler</h2>
+  <p>Yedi yeni binek var. Her binek üç türden birine girer ve türü sancağın etkisini belirler. Geliştiriciler türleri faydacı, hızlı ve taktik diye adlandırdı; hangi grubun hangi adı taşıdığı tahmindir.</p>
+  <h3>Fiyat ve yetenek</h3>
+  <p>Bineğin yerini önce mücevherle açarsın, sonra binmek için altın ödersin.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Binek</th><th>Ada</th><th>Açma</th><th>Binme</th><th>Özel yetenek</th><th>Sancak grubu</th></tr></thead>
+      <tbody>
+        <tr><td>Savaş atı (Warhorse)</td><td>A</td><td class="num">2 mücevher</td><td class="num">8 altın</td><td>Şaha kalkınca 6 birim içindeki birlikler 12 sn hasar almaz. Bekleme 20 sn.</td><td>2 · ek can</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/camel.png" alt="" loading="lazy" onerror="this.remove()">Deve (Camel)</td><td>B</td><td class="num">2 mücevher</td><td class="num">4 altın</td><td>Tükürür <span class="tag ok">Resmî</span>. Oyun kaydında devenin bir yetenek bileşeni yok, yalnızca tükürme animasyonu ve sesi var; yani büyük ihtimalle görsel bir şaka, savaşa etkisi yok <span class="tag guess">Tahmin</span>. Asıl gücü dayanıklılığı: dörtnalda neredeyse yorulmaz.</td><td>1 · ek birim</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/crocodile.png" alt="" loading="lazy" onerror="this.remove()">Timsah (Crocodile)</td><td>C</td><td class="num">3 mücevher</td><td class="num">10 altın</td><td>Öne atılıp ısırır (kurt bineğinin saldırısıyla aynı düzenek). Bekleme 8 sn, dayanıklılıktan 0,5 harcar. Sobek'in sureti.</td><td>2 · ek can</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/chariot.png" alt="" loading="lazy" onerror="this.remove()">Mısır savaş arabası (Chariot)</td><td>D</td><td class="num">3 mücevher</td><td class="num">10 altın</td><td>Hız patlaması: 12 sn boyunca yaklaşık 1,7 kat hız. Bekleme 20 sn. En hızlı binek.</td><td>3 · hız</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/scarab.png" alt="" loading="lazy" onerror="this.remove()">Bokböceği (Scarab)</td><td>E</td><td class="num">3 mücevher</td><td class="num">12 altın</td><td>Altın üretir: tek boynuzlu at gibi 3 altın bırakır. Bekleme 45 sn. Khepri'nin sureti.</td><td>1 · ek birim</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/blackcat.png" alt="" loading="lazy" onerror="this.remove()">Büyük kara kedi (Large Black Cat)</td><td>F</td><td class="num">2 mücevher</td><td class="num">8 altın</td><td>Hız patlaması: 15 sn, başta yaklaşık 2 kat, sonra 1,6 kata iner. Bekleme 30 sn. Ormanda hızlanır. Bastet'in sureti.</td><td>3 · hız</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/scorpion.png" alt="" loading="lazy" onerror="this.remove()">Akrep (Scorpion)</td><td>G</td><td class="num">2 mücevher</td><td class="num">8 altın</td><td>Sıçrayıp vurur: fiziksel hasar 2, bekleme 8 sn, dayanıklılıktan 0,8 harcar. Kapalı bir mağara girişinin ardında, önce girişi açman gerekir. Serket'in sureti.</td><td>2 · ek can</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/skeletonhorse.png" alt="" loading="lazy" onerror="this.remove()">İskelet at (Skeleton Horse)</td><td>G</td><td class="num">bedava</td><td class="num">10 altın</td><td>Aktif yeteneği yok ama hiç yorulmaz: dörtnalda dayanıklılık tüketmez.</td><td>1 · ek birim</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Hız ve dayanıklılık</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Binek</th><th>Yürüme</th><th>Dörtnal</th><th>Ormanda hız</th><th>Dörtnalda tüketim</th><th>Yürürken toparlanma</th><th>Dururken toparlanma</th><th>Tokluk süresi</th></tr></thead>
+      <tbody>
+        <tr><td>Sıradan at (kıyas)</td><td class="num">2,0</td><td class="num">3,6</td><td class="num">×0,80</td><td class="num">0,08</td><td class="num">0,05</td><td class="num">0,20</td><td class="num">48 sn</td></tr>
+        <tr><td>Savaş atı</td><td class="num">2,0</td><td class="num">3,0</td><td class="num">×0,92</td><td class="num">0,10</td><td class="num">0,05</td><td class="num">0,15</td><td class="num">32 sn</td></tr>
+        <tr><td>Deve</td><td class="num">2,0</td><td class="num">3,0</td><td class="num">×0,90</td><td class="num">0,03</td><td class="num">0,10</td><td class="num">0,20</td><td class="num">32 sn</td></tr>
+        <tr><td>Timsah</td><td class="num">2,2</td><td class="num">3,6</td><td class="num">×1,00</td><td class="num">0,15</td><td class="num">0,05</td><td class="num">0,15</td><td class="num">20 sn</td></tr>
+        <tr><td>Mısır savaş arabası</td><td class="num">1,8</td><td class="num">4,4</td><td class="num">×0,75</td><td class="num">0,05</td><td class="num">0,10</td><td class="num">0,15</td><td class="num">24 sn</td></tr>
+        <tr><td>Bokböceği</td><td class="num">1,5</td><td class="num">3,6</td><td class="num">×0,80</td><td class="num">0,08</td><td class="num">0,03</td><td class="num">0,15</td><td class="num">48 sn</td></tr>
+        <tr><td>Büyük kara kedi</td><td class="num">2,0</td><td class="num">3,8</td><td class="num">×1,20</td><td class="num">0,16</td><td class="num">0,10</td><td class="num">0,20</td><td class="num">38 sn</td></tr>
+        <tr><td>Akrep</td><td class="num">1,8</td><td class="num">3,0</td><td class="num">×0,90</td><td class="num">0,08</td><td class="num">0,05</td><td class="num">0,15</td><td class="num">48 sn</td></tr>
+        <tr><td>İskelet at</td><td class="num">2,0</td><td class="num">3,2</td><td class="num">×0,90</td><td class="num">0</td><td class="num">0</td><td class="num">0,40</td><td class="num">60 sn</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Tüketimde küçük sayı daha uzun dörtnal demek; toparlanmada büyük sayı daha çabuk dinlenme demek. Tokluk süresi, bineğin otladıktan sonra yorulmadan koşabildiği süre. Sayılar ve sütun adları oyun kaydından ve kodundan <span class="tag data">Veri</span>. Geliştiricilerin "faydacı / hızlı / taktik" adlarından hangisinin hangi gruba ait olduğu ise tahmin: 1 faydacı, 2 taktik, 3 hızlı <span class="tag guess">Tahmin</span>.</p>
+</section>
+
+<section id="sancak">
+  <h2>Sancak sistemi</h2>
+  <p>Sancağı alıp taşıdığında birlikler peşine takılır. Yeni sistemde iki şey sonucu değiştirir: elindeki ilahi eşya hangi birimlerin geleceğini, bineğinin türü ise onlara verilen güçlendirmeyi belirler. <span class="tag ok">Resmî</span> Sancak sınırdaki sancak direğinden alınır ve tellal (herald) hangi dizilimin geleceğini gösterir. <span class="tag data">Veri</span></p>
+
+  <h3>Eşya: hangi birimler gelir</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Elindeki eşya</th><th>Okçu</th><th>Mızrak atıcı</th><th>Kargıcı</th><th>İşçi</th></tr></thead>
+      <tbody>
+        <tr><td>Eşya yok (standart)</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>Ra'nın Asası</td><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>Anubis'in Kırbacı</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>Ölüler Kitabı</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">0</td></tr>
+        <tr><td>Khonsu'nun Asası</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Tablo oyun dosyasındaki dizilim kaydından, birim türleri de oyun kodundaki adlarıyla eşleşti <span class="tag data">Veri</span>. Sayılar o türden kaç yuva açıldığını gösterir; yuvanın dolması için o türden boşta askerin olması gerekir.</p>
+
+  <h3>Binek türü: hangi güçlendirme</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Binek grubu</th><th>Etki</th></tr></thead>
+      <tbody>
+        <tr><td>Deve · Bokböceği · İskelet at</td><td>Yanına aldığın birim sayısı artar.</td></tr>
+        <tr><td>Timsah · Savaş atı · Akrep</td><td>Birliklere +2 can.</td></tr>
+        <tr><td>Savaş arabası · Büyük kara kedi</td><td>Hareket hızı 1,5 kat; saldırı hızı ve çalışma hızı da artar.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Güçlendirme kayıtları: ek can +2, hareket hızı ×1,5, saldırı bekleme süresi azaltması, çalışma hızı. <span class="tag data">Veri</span> 4 eşya × 3 binek grubu = 12 kombinasyon eder; hepsini denemek "Master of the Banner" başarımını verir.</p>
+</section>
+
+<section id="hermitler">
+  <h2>Hermitler</h2>
+  <p>Her adada bir hermit var, toplam yedi. Altısı önceki içeriklerden tanıdık, Yıkımcı yeni. Kulübeyi mücevherle açarsın; hermiti bineğine almak için ayrıca 1 altın verirsin. Yeteneğini kullanmak için hermiti ilgili yapının yanına götürüp yükseltmeyi ödersin.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Hermit</th><th>Ada</th><th>Açma</th><th>Yetenek</th></tr></thead>
+      <tbody>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_stable.png" alt="" loading="lazy" onerror="this.remove()">Seyis (Horsekeeper)</td><td>A · Ra</td><td class="num">1 mücevher</td><td>Çiftliği ahıra çevirir. Açtığın binekler ahırda bekler, aralarında geçiş yaparsın.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_horn.png" alt="" loading="lazy" onerror="this.remove()">Borazan (Horn)</td><td>B · Bata</td><td class="num">1 mücevher</td><td>Sura borazan ekler. Borazanı çaldırınca dışarıdaki askerler o surun arkasına çekilir.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_baker.png" alt="" loading="lazy" onerror="this.remove()">Fırıncı (Baker)</td><td>C · Sobek</td><td class="num">3 mücevher</td><td>Kuleyi fırına çevirir. Ekmek çıkarmak için ödeme yaparsın, ekmek ormandaki dilencileri krallığa çeker.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_ballista.png" alt="" loading="lazy" onerror="this.remove()">Balista</td><td>D · Sfenks</td><td class="num">3 mücevher</td><td>Kuleyi balista kulesine çevirir. Dev ok kalabalığı delip geçer.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_demolisher.png" alt="" loading="lazy" onerror="this.remove()">Yıkımcı (Demolisher) · yeni</td><td>E · Osiris-İsis</td><td class="num">3 mücevher</td><td>Yaptığın bir binayı ya da savunmayı söker, ödediğinin bir kısmını geri verir. <span class="tag ok">Resmî</span> Geri verilen oran kayıtta bulunamadı.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_knight.png" alt="" loading="lazy" onerror="this.remove()">Şövalye (Knight)</td><td>F · Anubis-Apesh</td><td class="num">3 mücevher</td><td>Kuleyi şövalye kulesine çevirir. Ek bir şövalye ve maiyeti kazanırsın.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_fire.png" alt="" loading="lazy" onerror="this.remove()">Ateş (Fire)</td><td>G · Set</td><td class="num">3 mücevher</td><td>Kuleyi ateş kulesine çevirir. Kuledeki okçular alevli ok atar, yağ kabı fırlatılıp yanan birikinti bırakılır.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Ada eşleşmesi ve mücevher fiyatları <span class="tag data">Veri</span>. Eski hermitlerin yetenekleri serinin önceki içeriklerindeki haliyle yazıldı, Pharaoh Lands'te tek tek doğrulanmadı; kule yükseltmelerinin altın bedeli de kayıttan çıkarılamadı.</p>
+</section>
+
+<section id="guclendirmeler">
+  <h2>Güçlendirmeler: hangisi ne işe yarar</h2>
+  <p>Oyunda birliklerini ve krallığını güçlendiren beş ayrı kaynak var. Hepsi bir arada:</p>
+
+  <h3>Heykeller</h3>
+  <p>Heykeli önce mücevherle açarsın, sonra altın vererek etkinleştirirsin. Üstünde üç şarj göstergesi var. Etki kalıcı değil: oyun her gün başında heykelin kalan gününü düşürür, süre dolunca buff söner ve yeniden altın vermen gerekir. Etki o adadaki ilgili birimlerin hepsine işler. <span class="tag data">Veri</span></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Heykel</th><th>Ada</th><th>Açma</th><th>Etkinleştirme</th><th>Ne işe yarar</th></tr></thead>
+      <tbody>
+        <tr><td>Okçu</td><td>1 · Ra</td><td class="num">3 mücevher</td><td class="num">10 altın</td><td><b>Okçu buff'ı:</b> okçular "kusursuz atış" yapar, oklar hedefi ıskalamaz (buff'lı atışın ayrı bir sesi var). Sur savunmasının temeli, ilk açılacak heykel.</td></tr>
+        <tr><td>Kargıcı</td><td>2 · Bata</td><td class="num">2 mücevher</td><td class="num">9 altın</td><td><b>Kargıcı buff'ı:</b> kargılar daha geç kırılır. Bir kargının 30 kullanım hakkı var; heykel etkinken her vuruşta yüzde 50 ihtimalle hak harcanmaz.</td></tr>
+        <tr><td>Çiftçi</td><td>3 · Sobek</td><td class="num">1 mücevher</td><td class="num">7 altın</td><td><b>Çiftçi buff'ı:</b> her çiftlik evi 2 tarla daha açabilir (1. seviye çiftlikte 2 yerine 4, 2. seviyede 4 yerine 6). Daha çok çiftçi, daha çok altın; savaşa etkisi yok.</td></tr>
+        <tr><td>İşçi</td><td>4 · Sfenks</td><td class="num">3 mücevher</td><td class="num">9 altın</td><td><b>İşçi (duvarcı) buff'ı:</b> surların azami canı 1,3 katına çıkar. Yakın portalı olan adalarda en değerlisi.</td></tr>
+        <tr><td><img class="spr" data-mw="54" data-mh="72" src="img/statue_javelin.png" alt="" loading="lazy" onerror="this.remove()">Mızrak atıcı · yeni</td><td>5 · Osiris-İsis</td><td class="num">2 mücevher</td><td class="num">9 altın</td><td><b>Mızrak atıcı buff'ı:</b> oyun kodu bu heykeli mızrak atıcının hedef seçiminde ve yakın dövüş hasarında kullanıyor; sayısal etkisi çözülemedi.</td></tr>
+        <tr><td>Şövalye</td><td>6 · Anubis-Apesh</td><td class="num">2 mücevher</td><td class="num">9 altın</td><td><b>Şövalye buff'ı:</b> kılıç vuruş aralığı 1,2 saniyeden 0,9 saniyeye iner (yaklaşık yüzde 25 daha sık vurur) ve şövalyenin taşıyabildiği altın 15'e çıkar. Şövalye her darbede bir altın düşürdüğü için bu, daha çok can demek.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Adalar, bedeller ve etkiler oyun kaydından ve kodundan <span class="tag data">Veri</span>. Okçu ve mızrak atıcı heykelinin etkisi kodda görüldü ama sayıya dökülemedi.</p>
+
+  <h3>Sancak güçlendirmeleri</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Güçlendirme</th><th>Kimden gelir</th><th>Ne işe yarar</th></tr></thead>
+      <tbody>
+        <tr><td>Ek birim</td><td>Deve · Bokböceği · İskelet at</td><td>Sancakla yanına aldığın birlik sayısı artar. Portal baskınında en çok işe yarayan.</td></tr>
+        <tr><td>Ek can</td><td>Timsah · Savaş atı · Akrep</td><td>Peşindeki her birliğe +2 can. Mızrak atıcının kendi canı 2 olduğu için bu, iki katı dayanıklılık demek. Uzun süren çatışmalar için.</td></tr>
+        <tr><td>Hareket hızı</td><td>Savaş arabası · Büyük kara kedi</td><td>Birlikler 1,5 kat hızlı yürür. Sana daha çabuk yetişir, gün batmadan gidip dönersin.</td></tr>
+        <tr><td>Saldırı hızı</td><td>Savaş arabası · Büyük kara kedi</td><td>Birliklerin saldırı bekleme süresi kısalır, daha sık vurur / atar. Oranı kayıtta net değil.</td></tr>
+        <tr><td>Çalışma hızı</td><td>Savaş arabası · Büyük kara kedi</td><td>Yanındaki işçiler daha hızlı çalışır (kayıttaki çalışma çarpanı 0,15; tam nasıl uygulandığı çözülemedi). Khonsu'nun Asası ile gelen işçilerle anlamlı.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Sancak buff'ları sancağı taşıdığın sürece geçerli, süre sınırı yok. Hangi eşyanın hangi birimi getirdiği <a href="#sancak" style="color:var(--turq)">Sancak</a> bölümünde. Sayılar <span class="tag data">Veri</span>.</p>
+
+  <h3>Binek yetenekleriyle gelenler</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Güçlendirme</th><th>Binek</th><th>Süre / bekleme</th><th>Ne işe yarar</th></tr></thead>
+      <tbody>
+        <tr><td>Hasar almama</td><td>Savaş atı</td><td class="num">12 sn / 20 sn</td><td>Şaha kalkınca yakındaki (yaklaşık 6 birim içindeki) birlikler 12 saniye hiç hasar almaz. Dalga surlara çarptığı an kullan.</td></tr>
+        <tr><td>Hız patlaması</td><td>Savaş arabası</td><td class="num">12 sn / 20 sn</td><td>Yaklaşık 1,7 kat hız. Kaçış ve uzun yol.</td></tr>
+        <tr><td>Hız patlaması</td><td>Büyük kara kedi</td><td class="num">15 sn / 30 sn</td><td>Başta yaklaşık 2 kat, sonra 1,6 kat hız.</td></tr>
+        <tr><td>Altın üretimi</td><td>Bokböceği</td><td class="num">45 sn</td><td>3 altın bırakır. Yavaş ama sürekli gelir.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Tanrı kutsaması ve laneti</h3>
+  <ul>
+    <li><b>Ra'nın ışığı:</b> Ra görevi bitince uzun geceler normale döner. Bütün adaları etkileyen en büyük rahatlama.</li>
+    <li><b>Anubis'in kutsaması:</b> Bata'yı koruduysan 6. adadaki heykelde günde bir kez 1 altın verip 4 altın alırsın.</li>
+    <li><b>Anubis'in gazabı:</b> Bata'yı öldürdüysen ters etki: 6. ada temizlenene kadar Anubis savaşçıları saldırır.</li>
+  </ul>
+
+  <h3>Teknoloji ve kale</h3>
+  <ul>
+    <li><b>Taş</b> (3. ya da 4. ada, 10 altın): ahşap surlar ve kuleler taşa yükseltilebilir, kalenin sonraki seviyeleri açılır.</li>
+    <li><b>Demir</b> (6. ada, 20 altın): en üst sur, kule ve kale seviyesi.</li>
+    <li><b>Kale yükseltmeleri:</b> sırayla 3, 6, 9, 12, 15, 18 ve 20 altın. İlk dördü teknoloji istemez; 15 ve 18 taş, 20 demir ister.</li>
+    <li><b>Sur yükseltmeleri:</b> kurma 1, sonra 3, 5, 8 ve 12 altın. 5 ve 8 taş, 12 demir ister. Taş surların içi "taş çağı", demir surun içi "demir çağı" sayılır; bazı dükkânlar ancak o çağdaki surların içine yerleşir.</li>
+    <li><b>Hermit yükseltmeleri:</b> kuleleri fırın, balista, şövalye ya da ateş kulesine çevirir; ayrıntısı <a href="#hermitler" style="color:var(--turq)">Hermitler</a> bölümünde.</li>
+  </ul>
+</section>
+
+<section id="fiyatlar">
+  <h2>Fiyat listesi</h2>
+  <p>Binek ve hermit fiyatları kendi tablolarında. Geri kalan ödemeler burada. <span class="tag data">Veri</span></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Ne</th><th>Ada</th><th>Bedel</th><th>Not</th></tr></thead>
+      <tbody>
+        <tr><td>Bata sütunu</td><td>B</td><td class="num">20 altın × 2</td><td>İkisi de dikilince Bata korunur.</td></tr>
+        <tr><td>Bata'yı öldürmek</td><td>B</td><td class="num">+60 altın</td><td>Kazanç. Bata 40 can. Karşılığında lanet.</td></tr>
+        <tr><td>Sobek batık sütunu</td><td>C</td><td class="num">10 altın × 3</td><td>Üçü kalkınca kanallar dolar.</td></tr>
+        <tr><td>Taş ocağı</td><td>C ya da D</td><td class="num">10 altın</td><td>Taş teknolojisini açar.</td></tr>
+        <tr><td>Demir madeni</td><td>F</td><td class="num">20 altın</td><td>Demir teknolojisini açar.</td></tr>
+        <tr><td>Greed pazarı</td><td>D</td><td class="num">10 altın</td><td>Ne verdiği doğrulanmadı.</td></tr>
+        <tr><td>Heykeller (açma)</td><td>A–F</td><td class="num">1–3 mücevher</td><td>Okçu 3, kargıcı 2, çiftçi 1, işçi 3, mızrak atıcı 2, şövalye 2.</td></tr>
+        <tr><td>Heykel etkinleştirme</td><td>A–F</td><td class="num">7–10 altın</td><td>Okçu 10, çiftçi 7, diğerleri 9. Süresi dolunca yeniden ödenir.</td></tr>
+        <tr><td>Sur</td><td>hepsi</td><td class="num">1 / 3 / 5 / 8 / 12 altın</td><td>Kurma 1, sonra sırayla yükseltmeler. 5 ve 8 altınlık basamaklar taş, 12 altınlık basamak demir ister.</td></tr>
+        <tr><td>Kale</td><td>hepsi</td><td class="num">3 / 6 / 9 / 12 / 15 / 18 / 20 altın</td><td>15 ve 18 altınlık basamaklar taş, 20 altınlık basamak demir ister.</td></tr>
+        <tr><td>Anubis kutsaması</td><td>F</td><td class="num">1 altın</td><td>Karşılığında 4 altın saçar, günde bir kez. Yalnızca Bata'yı koruduysan.</td></tr>
+        <tr><td>Kırbaç (Anubis heykelinden)</td><td>F</td><td class="num">10 altın</td><td>Yalnızca Bata'yı öldürdüysen, Apesh'i yenip mağarasını yıktıktan sonra.</td></tr>
+        <tr><td>Duat Anahtarı kadranı</td><td>G</td><td class="num">1 altın</td><td>Her çevirme. 4 kadran, 4'er sembol.</td></tr>
+        <tr><td>Ödül eşyasını yerden almak</td><td>A, B, C, G</td><td class="num">1 altın</td><td>Asa, Kırbaç, Khonsu Asası, Kitap.</td></tr>
+        <tr><td>Mızrak (mızrak dükkânı)</td><td>hepsi</td><td class="num">2 altın</td><td>Dükkân en çok 4 mızrak tutar.</td></tr>
+        <tr><td>Kargı (kargı dükkânı)</td><td>hepsi</td><td class="num">2 altın</td><td></td></tr>
+        <tr><td>Hermiti bineğe almak</td><td>hepsi</td><td class="num">1 altın</td><td></td></tr>
+        <tr><td>Eşya değiştirme dükkânı</td><td>hepsi</td><td class="num">5 altın</td><td>Her ödemede açtığın eşyalar arasında sıradakine geçer.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Mücevherler her adadaki mücevher sandıklarından gelir: A ve B'de 1'er, diğer adalarda 3'er sandık. Bütün binek, hermit ve heykelleri açmak için toplam 47 mücevher gerekir (binekler 17, hermitler 17, heykeller 13).</p>
+</section>
+
+<section id="birimler">
+  <h2>Birimler ve heykeller</h2>
+  <h3>Mızrak atıcı (Javelineer) · yeni</h3>
+  <div class="art"><img class="spr" data-mw="80" data-mh="70" src="img/javelineer.png" alt="" loading="lazy" onerror="this.remove()"> <img class="spr" data-mw="240" data-mh="120" src="img/shop_javelin.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <ul>
+    <li>Mızrak dükkânından mızrak alarak (tanesi 2 altın) köylüyü mızrak atıcıya çevirirsin, tıpkı yay ya da çekiç gibi. <span class="tag data">Veri</span></li>
+    <li>Görevi göğü savunmak ve iri düşmanları indirmek: uçan Greed, devler ve boss'lar. <span class="tag ok">Resmî</span></li>
+    <li>Ağaçta saklanan Lurker'ı da vurabilir.</li>
+    <li>Bir hedefe aynı anda atılabilecek mızrak sayısı sınırlı. Mızrağını attıktan sonra yenisini alması gerekir. <span class="tag data">Veri</span></li>
+    <li>Tekneye binebilecek mızrak atıcı sayısının üst sınırı var.</li>
+  </ul>
+  <h3>Kargıcı (Pikeman)</h3>
+  <p>Mısır'da da var ve yerleşimi savunmak için öneriliyor. Sancak diziliminin standart parçası.</p>
+  <h3>Heykeller</h3>
+  <p>Okçu (A), kargıcı (B), çiftçi (C), işçi (D), mızrak atıcı (E, yeni), şövalye (F). Final adasında heykel yok. Ne işe yaradıkları <a href="#guclendirmeler" style="color:var(--turq)">Güçlendirmeler</a> bölümünde.</p>
+</section>
+
+<section id="dusmanlar">
+  <h2>Düşmanlar</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Düşman</th><th>Nerede</th><th>Bilinenler</th></tr></thead>
+      <tbody>
+        <tr><td><img class="spr" data-mw="60" data-mh="48" src="img/lurker.png" alt="" loading="lazy" onerror="this.remove()">Lurker</td><td>Ağaçlar</td><td>1 can. Ağaca tırmanıp pusuya yatar, gündüz de tehdittir. Köpek yakındaki Lurker'ı fark eder. Mızrak atıcı ağaçtayken vurabilir. Ağaçları kesmek saklanacak yerini azaltır <span class="tag guess">Tahmin</span></td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="80" src="img/anubis_enemy.png" alt="" loading="lazy" onerror="this.remove()">Anubis savaşçısı</td><td>Lanetliysen her yerde</td><td>Düşman olanı 10 can. Bata'yı öldürürsen Anubis'in Gazabı ile gelirler. Kırbaç'la çağırdıkların (14 can) ise senin tarafında dövüşür.</td></tr>
+        <tr><td><img class="spr" data-mw="152" data-mh="70" src="img/apesh.png" alt="" loading="lazy" onerror="this.remove()">Apesh</td><td>F adası</td><td>175 can. Kaplumbağa tanrı, Greed'le aynı safta. Kabuğuna çekilir, surlara vurur, yakındaki askerleri korkutur. Hasar aldıkça şaha kalkma ihtimali artar.</td></tr>
+        <tr><td>Bozulmuş Sfenks</td><td>D adası</td><td>Bilmece çözülünce kızıl ayla birlikte uyanır.</td></tr>
+        <tr><td>Set</td><td>G adası</td><td>Kaos tanrısı, final. Öldürülmez, lahde kilitlenir.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Can değerleri <span class="tag data">Veri</span>. Akbabalar leşlerin başına üşüşür, tehdit oldukları görülmedi.</p>
+</section>
+
+<section id="dunya">
+  <h2>Dünya ve yeni mekanikler</h2>
+  <ul>
+    <li><b>Uzun gece:</b> Seferin başında geceler uzun. Ra onarılınca gündüz-gece dengesi düzelir. <span class="tag ok">Resmî</span></li>
+    <li><b>Kuraklık:</b> Kışın yerini kuraklık alıyor. Çiftçiler kuraklıkta kaktüslerden hasat yapabilir. <span class="tag ok">Resmî</span></li>
+    <li><b>Seçim ve sonuç:</b> Bata kararı seferin geri kalanını etkiler: kutsama ve Kırbaç ya da altın ve lanet.</li>
+    <li><b>Hathor'un para kesesi:</b> E adasında bir sunak. Ne verdiği doğrulanmadı.</li>
+    <li><b>Greed pazarı:</b> D adasında. Ne satıldığı doğrulanmadı.</li>
+    <li><b>Duat:</b> Final adasında anahtar çözülünce girilen ölüler diyarı. Kum fırtınası görüşü ve hareketi zorlar.</li>
+    <li><b>Yaban hayatı:</b> Geyik yerine antilop. Ağaçlar akasya, palmiye, selvi ve firavun inciri.</li>
+    <li><b>Hükümdar görünümleri:</b> Mısırlı kral, kraliçe ve mumya.<br><img style="display:inline-block" class="spr" data-mw="40" data-mh="64" src="img/pharaoh.png" alt="" loading="lazy" onerror="this.remove()"> <img class="spr" data-mw="40" data-mh="64" src="img/queen.png" alt="" loading="lazy" onerror="this.remove()"> <img class="spr" data-mw="40" data-mh="64" src="img/mummy.png" alt="" loading="lazy" onerror="this.remove()"></li>
+  </ul>
+</section>
+
+<section id="basarimlar">
+  <h2>Başarımlar</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Başarım</th><th>Nasıl alınır</th></tr></thead>
+      <tbody>
+        <tr><td>Reflecting the Divine</td><td>Dünyaya gündüz-gece dengesini geri getir (Ra).</td></tr>
+        <tr><td>The Price of Blood</td><td>Bata'yı öldür: altın kazanırsın, lanetlenirsin.</td></tr>
+        <tr><td>Divine Inheritance</td><td>Bata'yı koru: Anubis ilahi eşyasıyla kutsar.</td></tr>
+        <tr><td>Tides of Abundance</td><td>Sobek adasında su yollarını onar.</td></tr>
+        <tr><td>A Corrupted Wisdom</td><td>Greed'in bozduğu Sfenks'i bul.</td></tr>
+        <tr><td>Sibling Spouses</td><td>Osiris ile İsis'i kavuştur.</td></tr>
+        <tr><td>The Ruined Shell</td><td>Apesh'i yen.</td></tr>
+        <tr><td>End of Chaos</td><td>Set'i yen.</td></tr>
+        <tr><td>Death from Below</td><td>Mızrak atıcıyla ağaçtaki bir Lurker'ı öldür ve uçan bir düşmanı düşür.</td></tr>
+        <tr><td>Master of the Banner</td><td>Binek türü ile ilahi eşyanın 12 kombinasyonunun hepsini kullan.</td></tr>
+        <tr><td>Pharaoh Lands Reborn</td><td>Bütün Firavun Toprakları'ndan Greed'i temizle.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The Price of Blood ile Divine Inheritance aynı seferde birlikte alınamaz, ikisi için iki ayrı sefer gerekir. <span class="tag guess">Tahmin</span></p>
+</section>
+
+<section id="bilinmeyenler">
+  <h2>Eksikler: oynarken bakılacaklar</h2>
+  <ul>
+    <li>Devenin tükürüğü gerçekten yalnızca görsel mi?</li>
+    <li>Yıkımcı hermit ödediğinin yüzde kaçını geri veriyor?</li>
+    <li>Hermit kule yükseltmelerinin altın bedeli.</li>
+    <li>Mızrak atıcı heykelinin sayısal etkisi; heykel etkisinin kaç gün sürdüğü.</li>
+    <li>Ölüler Kitabı'nın 5 sayfası tam olarak hangi adalarda?</li>
+    <li>Akrebin kapalı mağara girişi nasıl açılıyor?</li>
+    <li>Kargı dükkânı hangi kale seviyesinde sıraya giriyor?</li>
+    <li>Sancak tablosundaki sayılar oyunda birebir tutuyor mu?</li>
+    <li>A adasında Greed nereden geliyor, normal portal var mı?</li>
+    <li>Hathor'un para kesesi ve Greed pazarı ne işe yarıyor?</li>
+    <li>Tablolardaki hız, bekleme ve can sayıları oyunda birebir tutuyor mu?</li>
+    <li>Duat Anahtarı'nın sembol çözümü her seferde aynı mı, rastgele mi?</li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    Bu sayfa hayran yapımıdır; Raw Fury ya da Aurora Punks ile bağlantısı yoktur. Kingdom Two Crowns ve oyuna ait tüm içerik Raw Fury'ye aittir. Kaynaklar:
+    <a href="https://store.steampowered.com/app/4742120/">Steam mağaza sayfası</a>,
+    <a href="https://store.steampowered.com/news/app/701160">Steam duyuruları</a> (8 Ekim, 12 Kasım, 25 Kasım, 1 Aralık 2026)
+    ve oyunun 2.4.6 sürümündeki ipucu / başarım metinleri ile ada verileri. Son güncelleme: 1 Aralık 2026.
+  </div>
+</footer>
+
+</div>
+
+<div data-l="en" lang="en">
+<nav class="chapters" aria-label="Sections">
+  <div class="wrap">
+    <a href="#en-adalar">Islands</a>
+    <a href="#en-gorevler">Quests</a>
+    <a href="#en-esyalar">Divine items</a>
+    <a href="#en-binekler">Mounts</a>
+    <a href="#en-sancak">Banner</a>
+    <a href="#en-hermitler">Hermits</a>
+    <a href="#en-guclendirmeler">Buffs</a>
+    <a href="#en-fiyatlar">Prices</a>
+    <a href="#en-birimler">Units</a>
+    <a href="#en-dusmanlar">Enemies</a>
+    <a href="#en-dunya">World</a>
+    <a href="#en-basarimlar">Achievements</a>
+    <a href="#en-bilinmeyenler">Unknowns</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<main>
+
+<section id="en-guven">
+  <div class="legend">
+    <div><span class="tag ok">Official</span> Stated in a Steam announcement or in the game's own hint / achievement text.</div>
+    <div><span class="tag data">Data</span> Read from the game's version 2.4.6 files and code (island layouts, prices, ability numbers). Not tested one by one in the game.</div>
+    <div><span class="tag guess">Guess</span> An inference from the data. It may be wrong and should be corrected as you play.</div>
+    <div class="note">Prices, speeds and durations were read from the records in the game's version 2.4.6 files; what each number belongs to was matched against the field names in the game code. Still, none of them was tested one by one in the game, so report anything you see that is wrong. The exact position of structures on the map changes every game. Puzzle solutions sit in closed boxes; do not open them if you want to keep the surprise.</div>
+  </div>
+</section>
+
+<section id="en-adalar">
+  <h2>Islands: what is where</h2>
+  <p>The campaign has seven islands, each dedicated to a god (or a pair of gods). The table below shows the fixed content of each island. The position of forests, clearings and bridges is shuffled randomly every game, but the listed structures are always on that island. <span class="tag data">Data</span></p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Island</th><th>God / quest</th><th>Mount</th><th>Hermit</th><th>Statue</th><th>Portal</th><th>Gem chest</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A · Island 1</td><td>Ra</td><td>Warhorse</td><td>Stable hermit (Horsekeeper)</td><td>Archer</td><td class="num">none*</td><td class="num">1</td></tr>
+        <tr><td>B · Island 2</td><td>Bata (bull)</td><td>Camel</td><td>Horn hermit (Horn)</td><td>Pikeman</td><td class="num">2</td><td class="num">1</td></tr>
+        <tr><td>C · Island 3</td><td>Sobek</td><td>Crocodile</td><td>Baker</td><td>Farmer</td><td class="num">4</td><td class="num">3</td></tr>
+        <tr><td>D · Island 4</td><td>Sphinx</td><td>Egyptian Chariot + dog</td><td>Ballista</td><td>Builder</td><td class="num">4</td><td class="num">3</td></tr>
+        <tr><td>E · Island 5</td><td>Osiris and Isis</td><td>Scarab</td><td>Demolisher · new</td><td>Javelineer · new</td><td class="num">5</td><td class="num">3</td></tr>
+        <tr><td>F · Island 6</td><td>Anubis and Apesh</td><td>Large Black Cat</td><td>Knight</td><td>Knight</td><td class="num">6</td><td class="num">3</td></tr>
+        <tr><td>G · Island 7</td><td>Set (finale)</td><td>Scorpion + Skeleton Horse</td><td>Fire</td><td>none</td><td class="num">6</td><td class="num">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">* The record for island A has no normal portal; where the Greed comes from on that island was not verified in the game.</p>
+
+  <ol class="route" aria-label="Island order">
+    <li><a href="#en-ada-a"><span class="n">1</span><span class="g">Ra</span></a></li>
+    <li><a href="#en-ada-b"><span class="n">2</span><span class="g">Bata</span></a></li>
+    <li><a href="#en-ada-c"><span class="n">3</span><span class="g">Sobek</span></a></li>
+    <li><a href="#en-ada-d"><span class="n">4</span><span class="g">Sphinx</span></a></li>
+    <li><a href="#en-ada-e"><span class="n">5</span><span class="g">Osiris and Isis</span></a></li>
+    <li><a href="#en-ada-f"><span class="n">6</span><span class="g">Anubis and Apesh</span></a></li>
+    <li><a href="#en-ada-g"><span class="n">7</span><span class="g">Set</span></a></li>
+  </ol>
+  <div class="islands">
+    <article class="island" id="en-ada-a">
+      <header><span class="letter">A</span><h3>Ra's island (start)</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_ra.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Repair Ra's temple and bring back the day-night balance.</dd>
+        <dt>Special structures</dt><dd>Ra temple site, 2 mirrors of Ra, 1 Ra statue (idol)</dd>
+        <dt>Reward</dt><dd>Staff of Ra</dd>
+        <dt>Mount</dt><dd>Warhorse</dd>
+        <dt>Hermit</dt><dd>Stable hermit (Horsekeeper)</dd>
+        <dt>Other</dt><dd>Archer statue, merchant, boat wreck, 3 coin chests, 1 gem chest, 2 vagrant camps. Both ends are beach, no cave. The cats are on this island too.</dd>
+      </dl>
+    </article>
+    <article class="island" id="en-ada-b">
+      <header><span class="letter">B</span><h3>Bata's island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_bata.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Protect or kill the giant bull Bata. The DLC's big choice with consequences is here.</dd>
+        <dt>Special structures</dt><dd>Bata's enclosure, two stone pillars to re-erect</dd>
+        <dt>Reward</dt><dd>If you protect Bata, the Flail of Anubis appears in the enclosure. If you kill it, 60 coins drop but Anubis' curse begins.</dd>
+        <dt>Mount</dt><dd>Camel</dd>
+        <dt>Hermit</dt><dd>Horn hermit (Horn)</dd>
+        <dt>Other</dt><dd>Oracle, merchant, 2 portals, 3 coin chests, 1 gem chest, 3 vagrant camps. The pikeman statue is here too.</dd>
+      </dl>
+    </article>
+    <article class="island" id="en-ada-c">
+      <header><span class="letter">C</span><h3>Sobek's island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_sobek.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Raise the three pillars sunk in the mud and bring water back to the canals.</dd>
+        <dt>Special structures</dt><dd>Sobek altar (middle, left, right) and 3 sunken pillars</dd>
+        <dt>Reward</dt><dd>Scepter of Khonsu, appears on the rising altar</dd>
+        <dt>Mount</dt><dd>Crocodile</dd>
+        <dt>Hermit</dt><dd>Baker</dd>
+        <dt>Quarry</dt><dd>On this island or on island 4. The campaign has a single quarry and it lands randomly on one of the two.</dd>
+        <dt>Other</dt><dd>Oracle, farmer statue, merchant, 4 portals, 2 coin chests, 3 gem chests, 3 vagrant camps</dd>
+      </dl>
+    </article>
+    <article class="island" id="en-ada-d">
+      <header><span class="letter">D</span><h3>Sphinx island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_sphinx.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Find the three age statues, solve the riddle and survive the blood moon night.</dd>
+        <dt>Special structures</dt><dd>Sphinx puzzle site, 3 plinths, 3 idols scattered around</dd>
+        <dt>Mount</dt><dd>Egyptian Chariot (Chariot). The dog is also on this island.</dd>
+        <dt>Hermit</dt><dd>Ballista</dd>
+        <dt>Quarry</dt><dd>On this island or on island 3 (here if it did not appear on island 3).</dd>
+        <dt>Other</dt><dd>Greed Marketplace, Oracle, builder statue, merchant, 4 portals, 3 coin chests, 3 gem chests, 3 vagrant camps</dd>
+      </dl>
+    </article>
+    <article class="island" id="en-ada-e">
+      <header><span class="letter">E</span><h3>Osiris and Isis island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_osiris.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Find the statues of the two separated gods and reunite them on the same altar.</dd>
+        <dt>Special structures</dt><dd>Osiris-Isis altar, the left cliff cave where Osiris is held, the Greed swamp where Isis sank</dd>
+        <dt>Mount</dt><dd>Scarab</dd>
+        <dt>Hermit</dt><dd>Demolisher, a new hermit that comes with this DLC</dd>
+        <dt>Other</dt><dd>Javelineer statue (new), Hathor's coin purse, Oracle, 5 portals, 2 coin chests, 3 gem chests, 4 vagrant camps, cats. No merchant.</dd>
+      </dl>
+    </article>
+    <article class="island" id="en-ada-f">
+      <header><span class="letter">F</span><h3>Anubis and Apesh island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_anubis.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Defeat the turtle god Apesh and destroy its cave.</dd>
+        <dt>Special structures</dt><dd>Anubis statue / temple (the blessing and the Flail are here), Apesh's cave in the right cliff</dd>
+        <dt>Reward</dt><dd>If you protected Bata, a daily blessing at the Anubis statue (give 1 coin, get 4 coins). If you killed Bata, the Flail is sold at the statue for 10 coins once you defeat Apesh and destroy its cave.</dd>
+        <dt>Mount</dt><dd>Large Black Cat</dd>
+        <dt>Hermit</dt><dd>Knight</dd>
+        <dt>Iron mine</dt><dd>On this island, fixed.</dd>
+        <dt>Other</dt><dd>Knight statue, Oracle, 6 portals, 3 gem chests, 4 vagrant camps. No coin chest and no merchant.</dd>
+      </dl>
+    </article>
+    <article class="island" id="en-ada-g">
+      <header><span class="letter">G</span><h3>Set's island (finale)</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_set.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Complete the Book of the Dead, solve the Key of Duat and seal Set in the sarcophagus.</dd>
+        <dt>Special structures</dt><dd>Key of Duat puzzle, 4 Stones of Duat, Plinth of the Dead, Set's tomb (cliffs at both ends, a long cave)</dd>
+        <dt>Reward</dt><dd>The Book of the Dead is completed here</dd>
+        <dt>Mount</dt><dd>Scorpion and Skeleton Horse</dd>
+        <dt>Hermit</dt><dd>Fire</dd>
+        <dt>Other</dt><dd>Oracle, 6 portals, 3 gem chests, 4 vagrant camps. No merchant, no coin chest and no beach. The widest island.</dd>
+      </dl>
+    </article>
+  </div>
+  <h3>Stone and iron: where the technology is</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Technology</th><th>Island</th><th>Unlock</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Stone (quarry)</td><td>Island 3 (Sobek) or island 4 (Sphinx)</td><td class="num">10 coins</td><td>The campaign has a single quarry; it is placed randomly on one island from the shared pool of the two. If you cannot find it on island 3, it is on island 4.</td></tr>
+        <tr><td>Iron (mine)</td><td>Island 6 (Anubis and Apesh)</td><td class="num">20 coins</td><td>On the same island every campaign.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Islands 1, 2, 5 and 7 have no quarry or mine. Island records and the "Egypt_Shared_Tech" shared pool are <span class="tag data">Data</span>.</p>
+
+  <p class="note">Island widths in the data are 250, 300, 350, 400, 550, 500, 600 units in order. So island 5 is longer than island 6, and the final island is the longest. <span class="tag data">Data</span></p>
+</section>
+
+<section id="en-gorevler">
+  <h2>God quests</h2>
+  <p>When you give coins to the Oracle on each island, it tells you the next step in a poem. The summaries below are drawn from those hints. <span class="tag ok">Official</span></p>
+
+  <div class="callout">
+    <div class="art"><img class="spr" data-mw="70" data-mh="64" src="img/oracle_ghost.png" alt="" loading="lazy" onerror="this.remove()"><img class="spr" data-mw="140" data-mh="80" src="img/oracle.png" alt="Oracle altar" loading="lazy" onerror="this.remove()"></div>
+    <div class="txt">
+      <b>Oracle brazier: this is the "1-coin spot"</b>
+      <span>When you give 1 coin to the burning altar, a two-line poem appears on screen. It is the hint for the quest step you need to do right now; when the step changes, the poem changes too. You can ask as often as you like.</span>
+      <span class="note">The hint that means "The day is smothered by a long night, until the sun god takes back his light" tells you the Ra quest is not finished: you need to place the two mirrors and the idol in the temple on island 1. Until it is done, nights stay long on all islands.</span>
+    </div>
+  </div>
+
+  <h3>A · Ra: bring back the day</h3>
+  <p>At the start of the campaign nights are long and days are short. It stays that way until Ra is restored.</p>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li>Find the two mirrors (Mirror of Ra) on the island that catch the light and place them in the temple.</li>
+      <li>Find the Ra idol carved from stone and put it in its place.</li>
+      <li>With the mirrors and the idol in place, wait for the sun to rise. When the beam of light lights up the temple, the quest ends.</li>
+      <li>The day-night balance is restored and you are given the Staff of Ra.</li>
+    </ol>
+  </details>
+
+  <h3>B · Bata: blessing or blood gold?</h3>
+  <div class="art"><img class="spr" data-mw="204" data-mh="150" src="img/bata.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <p>The giant bull grazes calmly. The decision is yours, and you cannot do both in the same campaign.</p>
+  <details>
+    <summary>Show both paths</summary>
+    <ul>
+      <li><b>Protect:</b> Re-erect the two stone pillars, 20 coins each (40 in total). One is not enough, you need both. Bata is protected, Anubis blesses you and the Flail of Anubis appears in the enclosure (1 coin to pick up). Once you pay for a pillar, the attack option is locked.</li>
+      <li><b>Kill:</b> Bata has 40 HP. If you deal enough damage it becomes enraged, pushes soldiers and hits walls. When it dies, 60 coins drop but the Anger of Anubis begins: Anubis warriors come after you. To end the curse you have to clear all the Greed on island 6. As for the Flail, you buy it from the Anubis statue for 10 coins after you defeat Apesh and destroy its cave.</li>
+      <li>If you start hitting it and then stop, it calms down again after a while.</li>
+    </ul>
+    <h3>Which one to choose?</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th>Protect</th><th>Kill</th></tr></thead>
+        <tbody>
+          <tr><td>Coins</td><td>You spend 40 coins (2 pillars × 20)</td><td>You gain 60 coins</td></tr>
+          <tr><td>Flail</td><td>Appears in the enclosure right away, 1 coin to pick up</td><td>Only once you defeat Apesh on island 6 and destroy its cave, from the Anubis statue for 10 coins</td></tr>
+          <tr><td>Afterwards</td><td>Anubis' blessing: once a day at the statue on island 6, give 1 coin, get 4 coins</td><td>Anubis' curse: Anubis warriors (10 HP) come after you until island 6 is cleared</td></tr>
+          <tr><td>Risk</td><td>None</td><td>Bata has 40 HP; when enraged it pushes soldiers and hits walls</td></tr>
+          <tr><td>Achievement</td><td>Divine Inheritance</td><td>The Price of Blood</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Recommendation: protect on your first campaign.</b> The difference is 100 coins, but the curse more than takes that back through wall and soldier losses across four islands. Getting the Flail early strengthens the banner (3 javelineers), and you also need it to make Apesh rear up on island 6. Leave killing for a second campaign, to get the other achievement. The decision cannot be undone: the moment you pay for a pillar, the attack is locked.</p>
+  </details>
+
+  <h3>C · Sobek: fill the canals</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li>Raise the three pillars (the altar) sunk in the mud one by one, 10 coins each (30 in total).</li>
+      <li>When all three are up, water fills the canals and the waterways are repaired.</li>
+      <li>The Scepter of Khonsu appears on the rising altar. You pick it up for 1 coin.</li>
+    </ol>
+    <p class="note">How the return of the water affects the drought or the farms is not verified yet.</p>
+  </details>
+
+  <h3>D · Sphinx: the riddle of the three ages</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li>There are three stone idols on the island: a crawling baby, a figure standing on two feet, a figure walking with a cane.</li>
+      <li>You can carry only one idol at a time. You cannot pick up another before you put one down.</li>
+      <li>Arrange the idols on the plinths in order of age: morning (baby), noon (adult), evening (elder with a cane).</li>
+      <li>When the riddle is solved, the blood moon begins and the Sphinx corrupted by the Greed wakes up. Survive the night.</li>
+      <li>In the morning, go back to the puzzle site and look at the restored statue. That closes the quest.</li>
+    </ol>
+  </details>
+
+  <h3>E · Osiris and Isis: reunite the separated</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li><b>Osiris:</b> Held in the cave in the left cliff. Destroy the cave portal and take the statue.</li>
+      <li><b>Isis:</b> Her idol has sunk into the Greed swamp. The moment you pull it out, a raid hits your kingdom, so strengthen your defense first.</li>
+      <li>Put both statues on their plinths at the altar.</li>
+    </ol>
+    <p class="note">The order is free. You can take Isis first and destroy the cave afterwards.</p>
+  </details>
+
+  <h3>F · Anubis and Apesh: crack the shell</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ul>
+      <li>Apesh comes out of its cave in the right cliff, attacks your walls and goes back after a while.</li>
+      <li>Its shell deflects ordinary hits. You pierce its armor with spears and arrows: javelineers, pikemen, archers.</li>
+      <li>Apesh is afraid of jackals. With Anubis warriors nearby it rears up and exposes its throat, and that is when you deal the real damage. The Flail of Anubis summons the warriors.</li>
+      <li>When Apesh dies, destroy its cave too.</li>
+      <li>If you protected Bata, you get a blessing once a day at the Anubis statue (give 1 coin, get 4 coins).</li>
+      <li>If you killed Bata, the curse lifts when the Greed on the island is cleared; and once Apesh is dead and its cave destroyed, the Flail goes on sale at the statue for 10 coins.</li>
+    </ul>
+  </details>
+
+  <h3>G · Set: seal chaos in the sarcophagus</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li>Collect the 5 lost pages of the Book of the Dead. The pages unlock at sacred spots; the last page appears when the cave portal on this island is closed.</li>
+      <li>Complete the Book at the Plinth of the Dead (the plinth has 5 page indicators) and pick it up for 1 coin.</li>
+      <li>Use the Book next to the four Stones of Duat. The stones show their hidden symbols.</li>
+      <li>The Key of Duat has 4 dials, each with 4 symbols. Turning a dial one step costs 1 coin. Arrange them to match the symbols on the stones; when the order is right, the giant mechanism opens. Until this puzzle is solved, the island's portal does not spawn Greed.</li>
+      <li>You enter the Duat (the realm of the dead). The sandstorm and Set's breath push you back.</li>
+      <li>Have a stone sarcophagus built instead of a bomb, carry it deep into the tomb while protecting it, and lock Set inside.</li>
+      <li>If you also clear the remaining Greed, the campaign is complete.</li>
+    </ol>
+  </details>
+</section>
+
+<section id="en-esyalar">
+  <h2>Divine items</h2>
+  <p>There are four items. Each gives an ability that the monarch uses, and it also changes the troops you take along with the banner. When you use an item, nearby vagrants get scared. When they appear as a reward, picking them up costs 1 coin.</p>
+  <div class="art"><img class="spr" data-mw="440" data-mh="250" src="img/shop_item_bg.png" alt="Item-swap shop: a stone relief with four figures, carved into the rock" loading="lazy" onerror="this.remove()"></div>
+  <p><b>Getting an item on another island:</b> Once you have unlocked an item, you do not need to go back. At the item-swap shop in your kingdom (the relief with four figures carved into the rock, shown above) you pay 5 coins to switch between the items you have unlocked (no item, Staff, Scepter of Khonsu, Flail, Book). <span class="tag data">Data</span></p>
+  <p><b>When the shop appears:</b> It does not depend on castle level. The game code has two conditions: you must have unlocked at least one divine item during the campaign, and your kingdom must have an empty spot that fits the shop on the inner side of a wall of at least level one. It is not placed where there is no wall (or outside the wall). If there is no room, build a new wall further out and open up space inside; the shop appears as scaffolding and builders finish it. The same "room inside the wall" rule applies to the scythe and pike shops; the bow, hammer and javelin shops need no wall. <span class="tag data">Data</span></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Item</th><th>Ability</th><th>Cooldown</th><th>Numbers</th><th>Where from</th></tr></thead>
+      <tbody>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_staff.png" alt="" loading="lazy" onerror="this.remove()">Staff of Ra<br></td><td>Sends out sun rays and ignites the Greed it hits. <span class="tag ok">Official</span></td><td class="num">20 s</td><td>6 rays, range 16 units. The ray itself deals 0 damage; it ignites what it hits and the fire deals the damage.</td><td>Island A, reward of the Ra quest</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_sceptre.png" alt="" loading="lazy" onerror="this.remove()">Scepter of Khonsu<br></td><td>Moves your troops to another spot. <span class="tag ok">Official</span> Same mechanism as Heimdall's horn in Norse Lands: you drop one portal, then a second one; a passage opens between the two.</td><td class="num">1 s</td><td>2 portals at a time (entrance + exit).</td><td>Island C, reward of the Sobek quest</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_flail.png" alt="" loading="lazy" onerror="this.remove()">Flail of Anubis<br></td><td>Summons Anubis warriors from the sand and they fight for you. Makes Apesh rear up. <span class="tag ok">Official</span></td><td class="num">80 s</td><td>4 warriors, 14 HP each, they stay for 25 s.</td><td>Island B, in the enclosure if you protect Bata. If you killed Bata, on island F from the Anubis statue for 10 coins, after you defeat Apesh and destroy its cave.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_book.png" alt="" loading="lazy" onerror="this.remove()">Book of the Dead<br></td><td>Summons hands from the afterlife that hold enemies in place (like the petrification of the Medusa shield in Olympus). It also reveals the symbols of the Stones of Duat. <span class="tag ok">Official</span></td><td class="num">25 s</td><td>Range 8 units, hold time 40 s, at most 40 targets at once. The stone layer has 6 HP: a held enemy breaks free after taking that many hits.</td><td>Island G, 5 pages are collected and combined at the Plinth of the Dead</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Cooldowns and numbers are <span class="tag data">Data</span> (field names verified from the game code). Three items reuse mechanisms from older content: the Flail uses Hel's head, the Book uses the Medusa shield, the Scepter of Khonsu uses Heimdall's horn.</p>
+</section>
+
+<section id="en-binekler">
+  <h2>Mounts</h2>
+  <p>There are seven new mounts. Each mount falls into one of three types, and its type decides the effect of the banner. The developers named the types utility, fast and tactical; which group carries which name is a guess.</p>
+  <h3>Price and ability</h3>
+  <p>You first unlock the mount's spot with gems, then you pay coins to ride it.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Mount</th><th>Island</th><th>Unlock</th><th>Ride</th><th>Special ability</th><th>Banner group</th></tr></thead>
+      <tbody>
+        <tr><td>Warhorse</td><td>A</td><td class="num">2 gems</td><td class="num">8 coins</td><td>When it rears up, troops within 6 units take no damage for 12 s. Cooldown 20 s.</td><td>2 · extra HP</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/camel.png" alt="" loading="lazy" onerror="this.remove()">Camel</td><td>B</td><td class="num">2 gems</td><td class="num">4 coins</td><td>It spits <span class="tag ok">Official</span>. The game record has no ability component for the camel, only a spit animation and sound; so it is most likely a visual joke with no effect on combat <span class="tag guess">Guess</span>. Its real strength is its stamina: it almost never tires at a gallop.</td><td>1 · extra units</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/crocodile.png" alt="" loading="lazy" onerror="this.remove()">Crocodile</td><td>C</td><td class="num">3 gems</td><td class="num">10 coins</td><td>Lunges forward and bites (same mechanism as the wolf mount's attack). Cooldown 8 s, costs 0.5 stamina. The likeness of Sobek.</td><td>2 · extra HP</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/chariot.png" alt="" loading="lazy" onerror="this.remove()">Egyptian Chariot (Chariot)</td><td>D</td><td class="num">3 gems</td><td class="num">10 coins</td><td>Speed burst: about 1.7 times speed for 12 s. Cooldown 20 s. The fastest mount.</td><td>3 · speed</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/scarab.png" alt="" loading="lazy" onerror="this.remove()">Scarab</td><td>E</td><td class="num">3 gems</td><td class="num">12 coins</td><td>Produces coins: it drops 3 coins like the unicorn. Cooldown 45 s. The likeness of Khepri.</td><td>1 · extra units</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/blackcat.png" alt="" loading="lazy" onerror="this.remove()">Large Black Cat</td><td>F</td><td class="num">2 gems</td><td class="num">8 coins</td><td>Speed burst: 15 s, about 2 times at first, then it drops to 1.6 times. Cooldown 30 s. It speeds up in forest. The likeness of Bastet.</td><td>3 · speed</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/scorpion.png" alt="" loading="lazy" onerror="this.remove()">Scorpion</td><td>G</td><td class="num">2 gems</td><td class="num">8 coins</td><td>Leaps and strikes: physical damage 2, cooldown 8 s, costs 0.8 stamina. It is behind a closed cave entrance, and you have to open the entrance first. The likeness of Serket.</td><td>2 · extra HP</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/skeletonhorse.png" alt="" loading="lazy" onerror="this.remove()">Skeleton Horse</td><td>G</td><td class="num">free</td><td class="num">10 coins</td><td>It has no active ability but it never tires: it uses no stamina at a gallop.</td><td>1 · extra units</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Speed and stamina</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Mount</th><th>Walk</th><th>Gallop</th><th>Speed in forest</th><th>Drain at gallop</th><th>Recovery while walking</th><th>Recovery while standing</th><th>Fed duration</th></tr></thead>
+      <tbody>
+        <tr><td>Regular horse (baseline)</td><td class="num">2.0</td><td class="num">3.6</td><td class="num">×0.80</td><td class="num">0.08</td><td class="num">0.05</td><td class="num">0.20</td><td class="num">48 s</td></tr>
+        <tr><td>Warhorse</td><td class="num">2.0</td><td class="num">3.0</td><td class="num">×0.92</td><td class="num">0.10</td><td class="num">0.05</td><td class="num">0.15</td><td class="num">32 s</td></tr>
+        <tr><td>Camel</td><td class="num">2.0</td><td class="num">3.0</td><td class="num">×0.90</td><td class="num">0.03</td><td class="num">0.10</td><td class="num">0.20</td><td class="num">32 s</td></tr>
+        <tr><td>Crocodile</td><td class="num">2.2</td><td class="num">3.6</td><td class="num">×1.00</td><td class="num">0.15</td><td class="num">0.05</td><td class="num">0.15</td><td class="num">20 s</td></tr>
+        <tr><td>Egyptian Chariot</td><td class="num">1.8</td><td class="num">4.4</td><td class="num">×0.75</td><td class="num">0.05</td><td class="num">0.10</td><td class="num">0.15</td><td class="num">24 s</td></tr>
+        <tr><td>Scarab</td><td class="num">1.5</td><td class="num">3.6</td><td class="num">×0.80</td><td class="num">0.08</td><td class="num">0.03</td><td class="num">0.15</td><td class="num">48 s</td></tr>
+        <tr><td>Large Black Cat</td><td class="num">2.0</td><td class="num">3.8</td><td class="num">×1.20</td><td class="num">0.16</td><td class="num">0.10</td><td class="num">0.20</td><td class="num">38 s</td></tr>
+        <tr><td>Scorpion</td><td class="num">1.8</td><td class="num">3.0</td><td class="num">×0.90</td><td class="num">0.08</td><td class="num">0.05</td><td class="num">0.15</td><td class="num">48 s</td></tr>
+        <tr><td>Skeleton Horse</td><td class="num">2.0</td><td class="num">3.2</td><td class="num">×0.90</td><td class="num">0</td><td class="num">0</td><td class="num">0.40</td><td class="num">60 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">For drain, a smaller number means a longer gallop; for recovery, a bigger number means faster rest. Fed duration is how long the mount can run without tiring after it has grazed. Numbers and column names are from the game record and code <span class="tag data">Data</span>. Which of the developers' "utility / fast / tactical" names belongs to which group is a guess, though: 1 utility, 2 tactical, 3 fast <span class="tag guess">Guess</span>.</p>
+</section>
+
+<section id="en-sancak">
+  <h2>Banner system</h2>
+  <p>When you pick up the banner and carry it, troops follow you. In the new system two things change the result: the divine item you hold decides which units come, and the type of your mount decides the buff they get. <span class="tag ok">Official</span> You take the banner from the banner pole at the border, and the herald shows which formation will come. <span class="tag data">Data</span></p>
+
+  <h3>Item: which units come</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Item you hold</th><th>Archer</th><th>Javelineer</th><th>Pikeman</th><th>Builder</th></tr></thead>
+      <tbody>
+        <tr><td>No item (standard)</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>Staff of Ra</td><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>Flail of Anubis</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>Book of the Dead</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">0</td></tr>
+        <tr><td>Scepter of Khonsu</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The table comes from the formation record in the game file, and the unit types were matched to their names in the game code <span class="tag data">Data</span>. The numbers show how many slots of that type open; for a slot to fill, you need an idle soldier of that type.</p>
+
+  <h3>Mount type: which buff</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Mount group</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Camel · Scarab · Skeleton Horse</td><td>The number of units you take with you goes up.</td></tr>
+        <tr><td>Crocodile · Warhorse · Scorpion</td><td>+2 HP for troops.</td></tr>
+        <tr><td>Chariot · Large Black Cat</td><td>Movement speed 1.5 times; attack speed and work speed also go up.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Buff records: extra HP +2, movement speed ×1.5, attack cooldown reduction, work speed. <span class="tag data">Data</span> 4 items × 3 mount groups = 12 combinations; trying them all gives the "Master of the Banner" achievement.</p>
+</section>
+
+<section id="en-hermitler">
+  <h2>Hermits</h2>
+  <p>Every island has one hermit, seven in total. Six are familiar from earlier content, the Demolisher is new. You unlock the cabin with gems; to take the hermit on your mount you pay 1 more coin. To use the ability, you take the hermit next to the relevant structure and pay for the upgrade.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Hermit</th><th>Island</th><th>Unlock</th><th>Ability</th></tr></thead>
+      <tbody>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_stable.png" alt="" loading="lazy" onerror="this.remove()">Stable hermit (Horsekeeper)</td><td>A · Ra</td><td class="num">1 gem</td><td>Turns a farm into a stable. The mounts you have unlocked wait in the stable and you switch between them.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_horn.png" alt="" loading="lazy" onerror="this.remove()">Horn hermit (Horn)</td><td>B · Bata</td><td class="num">1 gem</td><td>Adds a horn to a wall. When you have the horn blown, the soldiers outside fall back behind that wall.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_baker.png" alt="" loading="lazy" onerror="this.remove()">Baker</td><td>C · Sobek</td><td class="num">3 gems</td><td>Turns a tower into a bakery. You pay to bake bread, and the bread draws vagrants from the forest to the kingdom.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_ballista.png" alt="" loading="lazy" onerror="this.remove()">Ballista</td><td>D · Sphinx</td><td class="num">3 gems</td><td>Turns a tower into a ballista tower. The giant bolt pierces through the crowd.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_demolisher.png" alt="" loading="lazy" onerror="this.remove()">Demolisher · new</td><td>E · Osiris-Isis</td><td class="num">3 gems</td><td>Dismantles a building or defense you built and gives back part of what you paid. <span class="tag ok">Official</span> The refund rate was not found in the record.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_knight.png" alt="" loading="lazy" onerror="this.remove()">Knight</td><td>F · Anubis-Apesh</td><td class="num">3 gems</td><td>Turns a tower into a knight tower. You gain an extra knight with a retinue.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_fire.png" alt="" loading="lazy" onerror="this.remove()">Fire</td><td>G · Set</td><td class="num">3 gems</td><td>Turns a tower into a fire tower. The archers in the tower shoot flaming arrows, and an oil pot is thrown that leaves a burning pool.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Island pairings and gem prices are <span class="tag data">Data</span>. The abilities of the old hermits are written as they were in the earlier content of the series and were not verified one by one in Pharaoh Lands; the coin cost of the tower upgrades could not be extracted from the record either.</p>
+</section>
+
+<section id="en-guclendirmeler">
+  <h2>Buffs: what each one does</h2>
+  <p>The game has five separate sources that strengthen your troops and your kingdom. All of them in one place:</p>
+
+  <h3>Statues</h3>
+  <p>You first unlock a statue with gems, then you activate it by paying coins. It has three charge indicators on it. The effect is not permanent: at the start of every day the game lowers the statue's remaining days, and when the time runs out the buff goes out and you have to pay coins again. The effect applies to all the relevant units on that island. <span class="tag data">Data</span></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Statue</th><th>Island</th><th>Unlock</th><th>Activate</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Archer</td><td>1 · Ra</td><td class="num">3 gems</td><td class="num">10 coins</td><td><b>Archer buff:</b> archers fire a "perfect shot" and arrows do not miss the target (the buffed shot has its own sound). The basis of wall defense, and the first statue to unlock.</td></tr>
+        <tr><td>Pikeman</td><td>2 · Bata</td><td class="num">2 gems</td><td class="num">9 coins</td><td><b>Pikeman buff:</b> pikes break later. A pike has 30 uses; while the statue is active, each hit has a 50 percent chance of not spending a use.</td></tr>
+        <tr><td>Farmer</td><td>3 · Sobek</td><td class="num">1 gem</td><td class="num">7 coins</td><td><b>Farmer buff:</b> each farmhouse can open 2 more fields (4 instead of 2 on a level 1 farm, 6 instead of 4 on level 2). More farmers, more coins; no effect on combat.</td></tr>
+        <tr><td>Builder</td><td>4 · Sphinx</td><td class="num">3 gems</td><td class="num">9 coins</td><td><b>Builder (mason) buff:</b> the maximum HP of walls goes up to 1.3 times. Most valuable on islands with a portal close by.</td></tr>
+        <tr><td><img class="spr" data-mw="54" data-mh="72" src="img/statue_javelin.png" alt="" loading="lazy" onerror="this.remove()">Javelineer · new</td><td>5 · Osiris-Isis</td><td class="num">2 gems</td><td class="num">9 coins</td><td><b>Javelineer buff:</b> the game code uses this statue in the javelineer's target selection and melee damage; its numerical effect could not be worked out.</td></tr>
+        <tr><td>Knight</td><td>6 · Anubis-Apesh</td><td class="num">2 gems</td><td class="num">9 coins</td><td><b>Knight buff:</b> the sword swing interval drops from 1.2 seconds to 0.9 seconds (it hits about 25 percent more often) and the coins a knight can carry go up to 15. A knight drops one coin with every hit it takes, so this means more HP.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Islands, costs and effects are from the game record and code <span class="tag data">Data</span>. The effect of the archer and javelineer statues was seen in the code but could not be put into numbers.</p>
+
+  <h3>Banner buffs</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Buff</th><th>Who gives it</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Extra units</td><td>Camel · Scarab · Skeleton Horse</td><td>The number of troops you take with the banner goes up. The most useful one in a portal raid.</td></tr>
+        <tr><td>Extra HP</td><td>Crocodile · Warhorse · Scorpion</td><td>+2 HP for every troop following you. A javelineer's own HP is 2, so this means twice the durability. For long fights.</td></tr>
+        <tr><td>Movement speed</td><td>Chariot · Large Black Cat</td><td>Troops walk 1.5 times as fast. They catch up with you sooner, and you get there and back before sunset.</td></tr>
+        <tr><td>Attack speed</td><td>Chariot · Large Black Cat</td><td>The attack cooldown of your troops gets shorter, so they hit / throw more often. The rate is not clear in the record.</td></tr>
+        <tr><td>Work speed</td><td>Chariot · Large Black Cat</td><td>The builders with you work faster (the work multiplier in the record is 0.15; exactly how it is applied could not be worked out). It matters with the builders that come with the Scepter of Khonsu.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Banner buffs last as long as you carry the banner, with no time limit. Which item brings which unit is in the <a href="#en-sancak" style="color:var(--turq)">Banner</a> section. Numbers are <span class="tag data">Data</span>.</p>
+
+  <h3>From mount abilities</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Buff</th><th>Mount</th><th>Duration / cooldown</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>No damage taken</td><td>Warhorse</td><td class="num">12 s / 20 s</td><td>When it rears up, nearby troops (within about 6 units) take no damage at all for 12 seconds. Use it the moment the wave hits the walls.</td></tr>
+        <tr><td>Speed burst</td><td>Chariot</td><td class="num">12 s / 20 s</td><td>About 1.7 times speed. For escapes and long trips.</td></tr>
+        <tr><td>Speed burst</td><td>Large Black Cat</td><td class="num">15 s / 30 s</td><td>About 2 times at first, then 1.6 times speed.</td></tr>
+        <tr><td>Coin production</td><td>Scarab</td><td class="num">45 s</td><td>Drops 3 coins. Slow but steady income.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Divine blessing and curse</h3>
+  <ul>
+    <li><b>Ra's light:</b> When the Ra quest is done, the long nights go back to normal. The biggest relief, and it affects all islands.</li>
+    <li><b>Anubis' blessing:</b> If you protected Bata, once a day at the statue on island 6 you give 1 coin and get 4 coins.</li>
+    <li><b>Anger of Anubis:</b> If you killed Bata, the opposite effect: Anubis warriors attack until island 6 is cleared.</li>
+  </ul>
+
+  <h3>Technology and castle</h3>
+  <ul>
+    <li><b>Stone</b> (island 3 or 4, 10 coins): wooden walls and towers can be upgraded to stone, and the next castle levels unlock.</li>
+    <li><b>Iron</b> (island 6, 20 coins): the top wall, tower and castle level.</li>
+    <li><b>Castle upgrades:</b> 3, 6, 9, 12, 15, 18 and 20 coins in order. The first four need no technology; 15 and 18 need stone, 20 needs iron.</li>
+    <li><b>Wall upgrades:</b> building costs 1, then 3, 5, 8 and 12 coins. 5 and 8 need stone, 12 needs iron. The inside of stone walls counts as "stone age" and the inside of an iron wall as "iron age"; some shops only settle inside walls of that age.</li>
+    <li><b>Hermit upgrades:</b> they turn towers into a bakery, ballista, knight or fire tower; details are in the <a href="#en-hermitler" style="color:var(--turq)">Hermits</a> section.</li>
+  </ul>
+</section>
+
+<section id="en-fiyatlar">
+  <h2>Price list</h2>
+  <p>Mount and hermit prices are in their own tables. The rest of the payments are here. <span class="tag data">Data</span></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>What</th><th>Island</th><th>Cost</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Bata pillar</td><td>B</td><td class="num">20 coins × 2</td><td>When both are raised, Bata is protected.</td></tr>
+        <tr><td>Killing Bata</td><td>B</td><td class="num">+60 coins</td><td>A gain. Bata has 40 HP. A curse in return.</td></tr>
+        <tr><td>Sobek sunken pillar</td><td>C</td><td class="num">10 coins × 3</td><td>When all three are raised, the canals fill.</td></tr>
+        <tr><td>Quarry</td><td>C or D</td><td class="num">10 coins</td><td>Unlocks stone technology.</td></tr>
+        <tr><td>Iron mine</td><td>F</td><td class="num">20 coins</td><td>Unlocks iron technology.</td></tr>
+        <tr><td>Greed Marketplace</td><td>D</td><td class="num">10 coins</td><td>What it gives is not verified.</td></tr>
+        <tr><td>Statues (unlock)</td><td>A–F</td><td class="num">1–3 gems</td><td>Archer 3, pikeman 2, farmer 1, builder 3, javelineer 2, knight 2.</td></tr>
+        <tr><td>Statue activation</td><td>A–F</td><td class="num">7–10 coins</td><td>Archer 10, farmer 7, the others 9. You pay again when it expires.</td></tr>
+        <tr><td>Wall</td><td>all</td><td class="num">1 / 3 / 5 / 8 / 12 coins</td><td>Building costs 1, then the upgrades in order. The 5 and 8 coin steps need stone, the 12 coin step needs iron.</td></tr>
+        <tr><td>Castle</td><td>all</td><td class="num">3 / 6 / 9 / 12 / 15 / 18 / 20 coins</td><td>The 15 and 18 coin steps need stone, the 20 coin step needs iron.</td></tr>
+        <tr><td>Anubis' blessing</td><td>F</td><td class="num">1 coin</td><td>Scatters 4 coins in return, once a day. Only if you protected Bata.</td></tr>
+        <tr><td>Flail (from the Anubis statue)</td><td>F</td><td class="num">10 coins</td><td>Only if you killed Bata, after you defeat Apesh and destroy its cave.</td></tr>
+        <tr><td>Key of Duat dial</td><td>G</td><td class="num">1 coin</td><td>Per turn. 4 dials, 4 symbols each.</td></tr>
+        <tr><td>Picking up a reward item</td><td>A, B, C, G</td><td class="num">1 coin</td><td>Staff, Flail, Scepter of Khonsu, Book.</td></tr>
+        <tr><td>Javelin (javelin shop)</td><td>all</td><td class="num">2 coins</td><td>The shop holds at most 4 javelins.</td></tr>
+        <tr><td>Pike (pike shop)</td><td>all</td><td class="num">2 coins</td><td></td></tr>
+        <tr><td>Taking a hermit on your mount</td><td>all</td><td class="num">1 coin</td><td></td></tr>
+        <tr><td>Item-swap shop</td><td>all</td><td class="num">5 coins</td><td>Each payment switches to the next one among the items you have unlocked.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Gems come from the gem chests on each island: 1 chest each on A and B, 3 chests each on the other islands. Unlocking all mounts, hermits and statues takes 47 gems in total (mounts 17, hermits 17, statues 13).</p>
+</section>
+
+<section id="en-birimler">
+  <h2>Units and statues</h2>
+  <h3>Javelineer · new</h3>
+  <div class="art"><img class="spr" data-mw="80" data-mh="70" src="img/javelineer.png" alt="" loading="lazy" onerror="this.remove()"> <img class="spr" data-mw="240" data-mh="120" src="img/shop_javelin.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <ul>
+    <li>You turn a peasant into a javelineer by buying a javelin from the javelin shop (2 coins each), just like a bow or a hammer. <span class="tag data">Data</span></li>
+    <li>Its job is to defend the sky and bring down big enemies: flying Greed, giants and bosses. <span class="tag ok">Official</span></li>
+    <li>It can also hit a Lurker hiding in a tree.</li>
+    <li>The number of javelins that can be thrown at one target at the same time is limited. After throwing its javelin, it has to get a new one. <span class="tag data">Data</span></li>
+    <li>There is an upper limit on how many javelineers can board the boat.</li>
+  </ul>
+  <h3>Pikeman</h3>
+  <p>It exists in Egypt too and is recommended for defending the settlement. A standard part of the banner formation.</p>
+  <h3>Statues</h3>
+  <p>Archer (A), pikeman (B), farmer (C), builder (D), javelineer (E, new), knight (F). The final island has no statue. What they do is in the <a href="#en-guclendirmeler" style="color:var(--turq)">Buffs</a> section.</p>
+</section>
+
+<section id="en-dusmanlar">
+  <h2>Enemies</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Enemy</th><th>Where</th><th>What is known</th></tr></thead>
+      <tbody>
+        <tr><td><img class="spr" data-mw="60" data-mh="48" src="img/lurker.png" alt="" loading="lazy" onerror="this.remove()">Lurker</td><td>Trees</td><td>1 HP. It climbs a tree and lies in ambush, and it is a threat by day too. The dog notices a nearby Lurker. A javelineer can hit it while it is in the tree. Cutting down trees reduces its hiding places <span class="tag guess">Guess</span></td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="80" src="img/anubis_enemy.png" alt="" loading="lazy" onerror="this.remove()">Anubis warrior</td><td>Everywhere if you are cursed</td><td>The enemy kind has 10 HP. If you kill Bata, they come with the Anger of Anubis. The ones you summon with the Flail (14 HP) fight on your side.</td></tr>
+        <tr><td><img class="spr" data-mw="152" data-mh="70" src="img/apesh.png" alt="" loading="lazy" onerror="this.remove()">Apesh</td><td>Island F</td><td>175 HP. The turtle god, on the same side as the Greed. It pulls into its shell, hits walls and scares nearby soldiers. The more damage it takes, the more likely it is to rear up.</td></tr>
+        <tr><td>Corrupted Sphinx</td><td>Island D</td><td>It wakes up together with the blood moon when the riddle is solved.</td></tr>
+        <tr><td>Set</td><td>Island G</td><td>God of chaos, the finale. Set is not killed but locked in the sarcophagus.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">HP values are <span class="tag data">Data</span>. Vultures flock to carcasses; they have not been seen to be a threat.</p>
+</section>
+
+<section id="en-dunya">
+  <h2>World and new mechanics</h2>
+  <ul>
+    <li><b>Long night:</b> Nights are long at the start of the campaign. Once Ra is restored, the day-night balance returns. <span class="tag ok">Official</span></li>
+    <li><b>Drought:</b> Drought takes the place of winter. Farmers can harvest from cacti during the drought. <span class="tag ok">Official</span></li>
+    <li><b>Choice and consequence:</b> The Bata decision affects the rest of the campaign: the blessing and the Flail, or coins and the curse.</li>
+    <li><b>Hathor's coin purse:</b> An altar on island E. What it gives is not verified.</li>
+    <li><b>Greed Marketplace:</b> On island D. What it sells is not verified.</li>
+    <li><b>Duat:</b> The realm of the dead that you enter on the final island once the key is solved. The sandstorm makes it hard to see and move.</li>
+    <li><b>Wildlife:</b> Antelope instead of deer. The trees are acacia, palm, cypress and sycamore fig.</li>
+    <li><b>Monarch skins:</b> Egyptian king, queen and mummy.<br><img style="display:inline-block" class="spr" data-mw="40" data-mh="64" src="img/pharaoh.png" alt="" loading="lazy" onerror="this.remove()"> <img class="spr" data-mw="40" data-mh="64" src="img/queen.png" alt="" loading="lazy" onerror="this.remove()"> <img class="spr" data-mw="40" data-mh="64" src="img/mummy.png" alt="" loading="lazy" onerror="this.remove()"></li>
+  </ul>
+</section>
+
+<section id="en-basarimlar">
+  <h2>Achievements</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Achievement</th><th>How to get it</th></tr></thead>
+      <tbody>
+        <tr><td>Reflecting the Divine</td><td>Bring the day-night balance back to the world (Ra).</td></tr>
+        <tr><td>The Price of Blood</td><td>Kill Bata: you gain coins and you get cursed.</td></tr>
+        <tr><td>Divine Inheritance</td><td>Protect Bata: Anubis blesses you with his divine item.</td></tr>
+        <tr><td>Tides of Abundance</td><td>Repair the waterways on Sobek's island.</td></tr>
+        <tr><td>A Corrupted Wisdom</td><td>Find the Sphinx corrupted by the Greed.</td></tr>
+        <tr><td>Sibling Spouses</td><td>Reunite Osiris and Isis.</td></tr>
+        <tr><td>The Ruined Shell</td><td>Defeat Apesh.</td></tr>
+        <tr><td>End of Chaos</td><td>Defeat Set.</td></tr>
+        <tr><td>Death from Below</td><td>With a javelineer, kill a Lurker in a tree and bring down a flying enemy.</td></tr>
+        <tr><td>Master of the Banner</td><td>Use all 12 combinations of mount type and divine item.</td></tr>
+        <tr><td>Pharaoh Lands Reborn</td><td>Clear the Greed from all of the Pharaoh Lands.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The Price of Blood and Divine Inheritance cannot both be earned in the same campaign; you need two separate campaigns for the two. <span class="tag guess">Guess</span></p>
+</section>
+
+<section id="en-bilinmeyenler">
+  <h2>Unknowns: things to check while playing</h2>
+  <ul>
+    <li>Is the camel's spit really only visual?</li>
+    <li>What percentage of what you paid does the Demolisher hermit give back?</li>
+    <li>The coin cost of the hermit tower upgrades.</li>
+    <li>The numerical effect of the javelineer statue; how many days a statue effect lasts.</li>
+    <li>Exactly which islands are the 5 pages of the Book of the Dead on?</li>
+    <li>How is the Scorpion's closed cave entrance opened?</li>
+    <li>At which castle level does the pike shop enter the queue?</li>
+    <li>Do the numbers in the banner table match the game exactly?</li>
+    <li>Where does the Greed come from on island A, and is there a normal portal?</li>
+    <li>What do Hathor's coin purse and the Greed Marketplace do?</li>
+    <li>Do the speed, cooldown and HP numbers in the tables match the game exactly?</li>
+    <li>Is the symbol solution of the Key of Duat the same every campaign, or random?</li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    This page is fan-made; it is not affiliated with Raw Fury or Aurora Punks. Kingdom Two Crowns and all content belonging to the game are the property of Raw Fury. Sources:
+    <a href="https://store.steampowered.com/app/4742120/">Steam store page</a>,
+    <a href="https://store.steampowered.com/news/app/701160">Steam announcements</a> (8 October, 12 November, 25 November, 1 December 2026)
+    and the hint / achievement texts and island data in version 2.4.6 of the game. Last updated: 1 December 2026.
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+
+  // language: saved choice, else browser language, else Turkish
+  function pickLang() {
+    var saved = null;
+    try { saved = localStorage.getItem("plw-lang"); } catch (e) {}
+    if (saved === "tr" || saved === "en") return saved;
+    var nav = (navigator.language || "tr").toLowerCase();
+    return nav.indexOf("tr") === 0 ? "tr" : "en";
+  }
+  function setLang(lang, remember) {
+    root.setAttribute("data-lang", lang);
+    root.setAttribute("lang", lang);
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === lang ? "true" : "false");
+    });
+    if (remember) { try { localStorage.setItem("plw-lang", lang); } catch (e) {} }
+    // keep the reader on the same section when switching
+    var h = location.hash.replace("#", "");
+    if (h) {
+      var want = lang === "en" ? (h.indexOf("en-") === 0 ? h : "en-" + h) : h.replace(/^en-/, "");
+      var el = document.getElementById(want);
+      if (el && want !== h) { location.hash = want; }
+    }
+  }
+  setLang(pickLang(), false);
+  document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
+  });
+
+  // pixel sprites: integer upscale
+  function fit(img) {
+    var w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) return;
+    var mw = +img.dataset.mw || 96, mh = +img.dataset.mh || 48;
+    var s = Math.max(1, Math.min(4, Math.floor(Math.min(mw / w, mh / h))));
+    img.style.width = (w * s) + "px";
+    img.style.height = "auto";
+    img.style.maxWidth = "100%";
+  }
+  document.querySelectorAll("img.spr").forEach(function (img) {
+    if (img.complete) fit(img); else img.addEventListener("load", function () { fit(img); });
+  });
+
+  // coin / gem icons in price cells (both languages)
+  document.querySelectorAll("td.num").forEach(function (td) {
+    td.innerHTML = td.innerHTML
+      .replace(/(\d+)\s*(mücevher|gems?)\b/g, '$1<span class="ic gem"></span><span class="sr"> $2</span>')
+      .replace(/(\d+)\s*(altın|coins?)\b/g, '$1<span class="ic coin"></span><span class="sr"> $2</span>');
+  });
+
+  // no local game art (public copy): drawn icons + screenshots from the Steam store
+  var probe = new Image();
+  probe.onerror = function () {
+    root.classList.add("no-art");
+    var box = document.getElementById("shots");
+    if (!box) return;
+    var imgs = box.querySelectorAll("img[data-src]"), left = imgs.length;
+    imgs.forEach(function (im) {
+      im.addEventListener("load", function () { box.hidden = false; });
+      im.addEventListener("error", function () {
+        var a = im.closest("a"); if (a) a.remove();
+        if (--left === 0) box.hidden = true;
+      });
+      im.src = im.getAttribute("data-src");
+    });
+  };
+  probe.src = "img/coin.png";
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+
+/* language switch: Turkish is the default until the script sets data-lang */
+[data-l="en"] { display: none !important; }
+:root[data-lang="en"] [data-l="en"] { display: revert !important; }
+:root[data-lang="en"] [data-l="tr"] { display: none !important; }
+.langsw { display: inline-flex; margin-bottom: 14px; border: 2px solid var(--gold); }
+.langsw button { font-family: var(--font-display); font-size: 1rem; line-height: 1; padding: 6px 12px; border: 0; background: rgba(18, 16, 39, .7); color: var(--fg); cursor: pointer; }
+.langsw button[aria-pressed="true"] { background: var(--gold); color: #1b1440; }
+.langsw button:focus-visible { outline: 2px solid var(--turq); outline-offset: 2px; }
+.hero-logo img { image-rendering: auto; }
+
+/* Steam screenshots (only shown where local game art is not available) */
+.shots { padding-block: 22px 0; display: flex; flex-direction: column; gap: 8px; }
+.shots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 10px; }
+.shots-grid a { display: block; border: 2px solid var(--line); background: var(--panel); }
+.shots-grid a:hover, .shots-grid a:focus-visible { border-color: var(--gold); }
+.shots-grid img { display: block; width: 100%; height: auto; }

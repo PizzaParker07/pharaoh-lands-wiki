@@ -1,0 +1,587 @@
+<nav class="chapters" aria-label="Sections">
+  <div class="wrap">
+    <a href="#adalar">Islands</a>
+    <a href="#gorevler">Quests</a>
+    <a href="#esyalar">Divine items</a>
+    <a href="#binekler">Mounts</a>
+    <a href="#sancak">Banner</a>
+    <a href="#hermitler">Hermits</a>
+    <a href="#guclendirmeler">Buffs</a>
+    <a href="#fiyatlar">Prices</a>
+    <a href="#birimler">Units</a>
+    <a href="#dusmanlar">Enemies</a>
+    <a href="#dunya">World</a>
+    <a href="#basarimlar">Achievements</a>
+    <a href="#bilinmeyenler">Unknowns</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<main>
+
+<section id="guven">
+  <div class="legend">
+    <div><span class="tag ok">Official</span> Stated in a Steam announcement or in the game's own hint / achievement text.</div>
+    <div><span class="tag data">Data</span> Read from the game's version 2.4.6 files and code (island layouts, prices, ability numbers). Not tested one by one in the game.</div>
+    <div><span class="tag guess">Guess</span> An inference from the data. It may be wrong and should be corrected as you play.</div>
+    <div class="note">Prices, speeds and durations were read from the records in the game's version 2.4.6 files; what each number belongs to was matched against the field names in the game code. Still, none of them was tested one by one in the game, so report anything you see that is wrong. The exact position of structures on the map changes every game. Puzzle solutions sit in closed boxes; do not open them if you want to keep the surprise.</div>
+  </div>
+</section>
+
+<section id="adalar">
+  <h2>Islands: what is where</h2>
+  <p>The campaign has seven islands, each dedicated to a god (or a pair of gods). The table below shows the fixed content of each island. The position of forests, clearings and bridges is shuffled randomly every game, but the listed structures are always on that island. <span class="tag data">Data</span></p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Island</th><th>God / quest</th><th>Mount</th><th>Hermit</th><th>Statue</th><th>Portal</th><th>Gem chest</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A · Island 1</td><td>Ra</td><td>Warhorse</td><td>Stable hermit (Horsekeeper)</td><td>Archer</td><td class="num">none*</td><td class="num">1</td></tr>
+        <tr><td>B · Island 2</td><td>Bata (bull)</td><td>Camel</td><td>Horn hermit (Horn)</td><td>Pikeman</td><td class="num">2</td><td class="num">1</td></tr>
+        <tr><td>C · Island 3</td><td>Sobek</td><td>Crocodile</td><td>Baker</td><td>Farmer</td><td class="num">4</td><td class="num">3</td></tr>
+        <tr><td>D · Island 4</td><td>Sphinx</td><td>Egyptian Chariot + dog</td><td>Ballista</td><td>Builder</td><td class="num">4</td><td class="num">3</td></tr>
+        <tr><td>E · Island 5</td><td>Osiris and Isis</td><td>Scarab</td><td>Demolisher · new</td><td>Javelineer · new</td><td class="num">5</td><td class="num">3</td></tr>
+        <tr><td>F · Island 6</td><td>Anubis and Apesh</td><td>Large Black Cat</td><td>Knight</td><td>Knight</td><td class="num">6</td><td class="num">3</td></tr>
+        <tr><td>G · Island 7</td><td>Set (finale)</td><td>Scorpion + Skeleton Horse</td><td>Fire</td><td>none</td><td class="num">6</td><td class="num">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">* The record for island A has no normal portal; where the Greed comes from on that island was not verified in the game.</p>
+
+  <ol class="route" aria-label="Island order">
+    <li><a href="#ada-a"><span class="n">1</span><span class="g">Ra</span></a></li>
+    <li><a href="#ada-b"><span class="n">2</span><span class="g">Bata</span></a></li>
+    <li><a href="#ada-c"><span class="n">3</span><span class="g">Sobek</span></a></li>
+    <li><a href="#ada-d"><span class="n">4</span><span class="g">Sphinx</span></a></li>
+    <li><a href="#ada-e"><span class="n">5</span><span class="g">Osiris and Isis</span></a></li>
+    <li><a href="#ada-f"><span class="n">6</span><span class="g">Anubis and Apesh</span></a></li>
+    <li><a href="#ada-g"><span class="n">7</span><span class="g">Set</span></a></li>
+  </ol>
+  <div class="islands">
+    <article class="island" id="ada-a">
+      <header><span class="letter">A</span><h3>Ra's island (start)</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_ra.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Repair Ra's temple and bring back the day-night balance.</dd>
+        <dt>Special structures</dt><dd>Ra temple site, 2 mirrors of Ra, 1 Ra statue (idol)</dd>
+        <dt>Reward</dt><dd>Staff of Ra</dd>
+        <dt>Mount</dt><dd>Warhorse</dd>
+        <dt>Hermit</dt><dd>Stable hermit (Horsekeeper)</dd>
+        <dt>Other</dt><dd>Archer statue, merchant, boat wreck, 3 coin chests, 1 gem chest, 2 vagrant camps. Both ends are beach, no cave. The cats are on this island too.</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-b">
+      <header><span class="letter">B</span><h3>Bata's island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_bata.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Protect or kill the giant bull Bata. The DLC's big choice with consequences is here.</dd>
+        <dt>Special structures</dt><dd>Bata's enclosure, two stone pillars to re-erect</dd>
+        <dt>Reward</dt><dd>If you protect Bata, the Flail of Anubis appears in the enclosure. If you kill it, 60 coins drop but Anubis' curse begins.</dd>
+        <dt>Mount</dt><dd>Camel</dd>
+        <dt>Hermit</dt><dd>Horn hermit (Horn)</dd>
+        <dt>Other</dt><dd>Oracle, merchant, 2 portals, 3 coin chests, 1 gem chest, 3 vagrant camps. The pikeman statue is here too.</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-c">
+      <header><span class="letter">C</span><h3>Sobek's island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_sobek.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Raise the three pillars sunk in the mud and bring water back to the canals.</dd>
+        <dt>Special structures</dt><dd>Sobek altar (middle, left, right) and 3 sunken pillars</dd>
+        <dt>Reward</dt><dd>Scepter of Khonsu, appears on the rising altar</dd>
+        <dt>Mount</dt><dd>Crocodile</dd>
+        <dt>Hermit</dt><dd>Baker</dd>
+        <dt>Quarry</dt><dd>On this island or on island 4. The campaign has a single quarry and it lands randomly on one of the two.</dd>
+        <dt>Other</dt><dd>Oracle, farmer statue, merchant, 4 portals, 2 coin chests, 3 gem chests, 3 vagrant camps</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-d">
+      <header><span class="letter">D</span><h3>Sphinx island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_sphinx.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Find the three age statues, solve the riddle and survive the blood moon night.</dd>
+        <dt>Special structures</dt><dd>Sphinx puzzle site, 3 plinths, 3 idols scattered around</dd>
+        <dt>Mount</dt><dd>Egyptian Chariot (Chariot). The dog is also on this island.</dd>
+        <dt>Hermit</dt><dd>Ballista</dd>
+        <dt>Quarry</dt><dd>On this island or on island 3 (here if it did not appear on island 3).</dd>
+        <dt>Other</dt><dd>Greed Marketplace, Oracle, builder statue, merchant, 4 portals, 3 coin chests, 3 gem chests, 3 vagrant camps</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-e">
+      <header><span class="letter">E</span><h3>Osiris and Isis island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_osiris.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Find the statues of the two separated gods and reunite them on the same altar.</dd>
+        <dt>Special structures</dt><dd>Osiris-Isis altar, the left cliff cave where Osiris is held, the Greed swamp where Isis sank</dd>
+        <dt>Mount</dt><dd>Scarab</dd>
+        <dt>Hermit</dt><dd>Demolisher, a new hermit that comes with this DLC</dd>
+        <dt>Other</dt><dd>Javelineer statue (new), Hathor's coin purse, Oracle, 5 portals, 2 coin chests, 3 gem chests, 4 vagrant camps, cats. No merchant.</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-f">
+      <header><span class="letter">F</span><h3>Anubis and Apesh island</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_anubis.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Defeat the turtle god Apesh and destroy its cave.</dd>
+        <dt>Special structures</dt><dd>Anubis statue / temple (the blessing and the Flail are here), Apesh's cave in the right cliff</dd>
+        <dt>Reward</dt><dd>If you protected Bata, a daily blessing at the Anubis statue (give 1 coin, get 4 coins). If you killed Bata, the Flail is sold at the statue for 10 coins once you defeat Apesh and destroy its cave.</dd>
+        <dt>Mount</dt><dd>Large Black Cat</dd>
+        <dt>Hermit</dt><dd>Knight</dd>
+        <dt>Iron mine</dt><dd>On this island, fixed.</dd>
+        <dt>Other</dt><dd>Knight statue, Oracle, 6 portals, 3 gem chests, 4 vagrant camps. No coin chest and no merchant.</dd>
+      </dl>
+    </article>
+    <article class="island" id="ada-g">
+      <header><span class="letter">G</span><h3>Set's island (finale)</h3></header>
+      <div class="scene art"><img class="px" src="img/monument_set.png" alt="" loading="lazy" onerror="this.closest('.art').remove()"></div>
+      <dl>
+        <dt>Quest</dt><dd>Complete the Book of the Dead, solve the Key of Duat and seal Set in the sarcophagus.</dd>
+        <dt>Special structures</dt><dd>Key of Duat puzzle, 4 Stones of Duat, Plinth of the Dead, Set's tomb (cliffs at both ends, a long cave)</dd>
+        <dt>Reward</dt><dd>The Book of the Dead is completed here</dd>
+        <dt>Mount</dt><dd>Scorpion and Skeleton Horse</dd>
+        <dt>Hermit</dt><dd>Fire</dd>
+        <dt>Other</dt><dd>Oracle, 6 portals, 3 gem chests, 4 vagrant camps. No merchant, no coin chest and no beach. The widest island.</dd>
+      </dl>
+    </article>
+  </div>
+  <h3>Stone and iron: where the technology is</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Technology</th><th>Island</th><th>Unlock</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Stone (quarry)</td><td>Island 3 (Sobek) or island 4 (Sphinx)</td><td class="num">10 coins</td><td>The campaign has a single quarry; it is placed randomly on one island from the shared pool of the two. If you cannot find it on island 3, it is on island 4.</td></tr>
+        <tr><td>Iron (mine)</td><td>Island 6 (Anubis and Apesh)</td><td class="num">20 coins</td><td>On the same island every campaign.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Islands 1, 2, 5 and 7 have no quarry or mine. Island records and the "Egypt_Shared_Tech" shared pool are <span class="tag data">Data</span>.</p>
+
+  <p class="note">Island widths in the data are 250, 300, 350, 400, 550, 500, 600 units in order. So island 5 is longer than island 6, and the final island is the longest. <span class="tag data">Data</span></p>
+</section>
+
+<section id="gorevler">
+  <h2>God quests</h2>
+  <p>When you give coins to the Oracle on each island, it tells you the next step in a poem. The summaries below are drawn from those hints. <span class="tag ok">Official</span></p>
+
+  <div class="callout">
+    <div class="art"><img class="spr" data-mw="70" data-mh="64" src="img/oracle_ghost.png" alt="" loading="lazy" onerror="this.remove()"><img class="spr" data-mw="140" data-mh="80" src="img/oracle.png" alt="Oracle altar" loading="lazy" onerror="this.remove()"></div>
+    <div class="txt">
+      <b>Oracle brazier: this is the "1-coin spot"</b>
+      <span>When you give 1 coin to the burning altar, a two-line poem appears on screen. It is the hint for the quest step you need to do right now; when the step changes, the poem changes too. You can ask as often as you like.</span>
+      <span class="note">The hint that means "The day is smothered by a long night, until the sun god takes back his light" tells you the Ra quest is not finished: you need to place the two mirrors and the idol in the temple on island 1. Until it is done, nights stay long on all islands.</span>
+    </div>
+  </div>
+
+  <h3>A · Ra: bring back the day</h3>
+  <p>At the start of the campaign nights are long and days are short. It stays that way until Ra is restored.</p>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li>Find the two mirrors (Mirror of Ra) on the island that catch the light and place them in the temple.</li>
+      <li>Find the Ra idol carved from stone and put it in its place.</li>
+      <li>With the mirrors and the idol in place, wait for the sun to rise. When the beam of light lights up the temple, the quest ends.</li>
+      <li>The day-night balance is restored and you are given the Staff of Ra.</li>
+    </ol>
+  </details>
+
+  <h3>B · Bata: blessing or blood gold?</h3>
+  <div class="art"><img class="spr" data-mw="204" data-mh="150" src="img/bata.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <p>The giant bull grazes calmly. The decision is yours, and you cannot do both in the same campaign.</p>
+  <details>
+    <summary>Show both paths</summary>
+    <ul>
+      <li><b>Protect:</b> Re-erect the two stone pillars, 20 coins each (40 in total). One is not enough, you need both. Bata is protected, Anubis blesses you and the Flail of Anubis appears in the enclosure (1 coin to pick up). Once you pay for a pillar, the attack option is locked.</li>
+      <li><b>Kill:</b> Bata has 40 HP. If you deal enough damage it becomes enraged, pushes soldiers and hits walls. When it dies, 60 coins drop but the Anger of Anubis begins: Anubis warriors come after you. To end the curse you have to clear all the Greed on island 6. As for the Flail, you buy it from the Anubis statue for 10 coins after you defeat Apesh and destroy its cave.</li>
+      <li>If you start hitting it and then stop, it calms down again after a while.</li>
+    </ul>
+    <h3>Which one to choose?</h3>
+    <div class="scroll">
+      <table>
+        <thead><tr><th></th><th>Protect</th><th>Kill</th></tr></thead>
+        <tbody>
+          <tr><td>Coins</td><td>You spend 40 coins (2 pillars × 20)</td><td>You gain 60 coins</td></tr>
+          <tr><td>Flail</td><td>Appears in the enclosure right away, 1 coin to pick up</td><td>Only once you defeat Apesh on island 6 and destroy its cave, from the Anubis statue for 10 coins</td></tr>
+          <tr><td>Afterwards</td><td>Anubis' blessing: once a day at the statue on island 6, give 1 coin, get 4 coins</td><td>Anubis' curse: Anubis warriors (10 HP) come after you until island 6 is cleared</td></tr>
+          <tr><td>Risk</td><td>None</td><td>Bata has 40 HP; when enraged it pushes soldiers and hits walls</td></tr>
+          <tr><td>Achievement</td><td>Divine Inheritance</td><td>The Price of Blood</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><b>Recommendation: protect on your first campaign.</b> The difference is 100 coins, but the curse more than takes that back through wall and soldier losses across four islands. Getting the Flail early strengthens the banner (3 javelineers), and you also need it to make Apesh rear up on island 6. Leave killing for a second campaign, to get the other achievement. The decision cannot be undone: the moment you pay for a pillar, the attack is locked.</p>
+  </details>
+
+  <h3>C · Sobek: fill the canals</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li>Raise the three pillars (the altar) sunk in the mud one by one, 10 coins each (30 in total).</li>
+      <li>When all three are up, water fills the canals and the waterways are repaired.</li>
+      <li>The Scepter of Khonsu appears on the rising altar. You pick it up for 1 coin.</li>
+    </ol>
+    <p class="note">How the return of the water affects the drought or the farms is not verified yet.</p>
+  </details>
+
+  <h3>D · Sphinx: the riddle of the three ages</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li>There are three stone idols on the island: a crawling baby, a figure standing on two feet, a figure walking with a cane.</li>
+      <li>You can carry only one idol at a time. You cannot pick up another before you put one down.</li>
+      <li>Arrange the idols on the plinths in order of age: morning (baby), noon (adult), evening (elder with a cane).</li>
+      <li>When the riddle is solved, the blood moon begins and the Sphinx corrupted by the Greed wakes up. Survive the night.</li>
+      <li>In the morning, go back to the puzzle site and look at the restored statue. That closes the quest.</li>
+    </ol>
+  </details>
+
+  <h3>E · Osiris and Isis: reunite the separated</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li><b>Osiris:</b> Held in the cave in the left cliff. Destroy the cave portal and take the statue.</li>
+      <li><b>Isis:</b> Her idol has sunk into the Greed swamp. The moment you pull it out, a raid hits your kingdom, so strengthen your defense first.</li>
+      <li>Put both statues on their plinths at the altar.</li>
+    </ol>
+    <p class="note">The order is free. You can take Isis first and destroy the cave afterwards.</p>
+  </details>
+
+  <h3>F · Anubis and Apesh: crack the shell</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ul>
+      <li>Apesh comes out of its cave in the right cliff, attacks your walls and goes back after a while.</li>
+      <li>Its shell deflects ordinary hits. You pierce its armor with spears and arrows: javelineers, pikemen, archers.</li>
+      <li>Apesh is afraid of jackals. With Anubis warriors nearby it rears up and exposes its throat, and that is when you deal the real damage. The Flail of Anubis summons the warriors.</li>
+      <li>When Apesh dies, destroy its cave too.</li>
+      <li>If you protected Bata, you get a blessing once a day at the Anubis statue (give 1 coin, get 4 coins).</li>
+      <li>If you killed Bata, the curse lifts when the Greed on the island is cleared; and once Apesh is dead and its cave destroyed, the Flail goes on sale at the statue for 10 coins.</li>
+    </ul>
+  </details>
+
+  <h3>G · Set: seal chaos in the sarcophagus</h3>
+  <details>
+    <summary>Show solution</summary>
+    <ol>
+      <li>Collect the 5 lost pages of the Book of the Dead. The pages unlock at sacred spots; the last page appears when the cave portal on this island is closed.</li>
+      <li>Complete the Book at the Plinth of the Dead (the plinth has 5 page indicators) and pick it up for 1 coin.</li>
+      <li>Use the Book next to the four Stones of Duat. The stones show their hidden symbols.</li>
+      <li>The Key of Duat has 4 dials, each with 4 symbols. Turning a dial one step costs 1 coin. Arrange them to match the symbols on the stones; when the order is right, the giant mechanism opens. Until this puzzle is solved, the island's portal does not spawn Greed.</li>
+      <li>You enter the Duat (the realm of the dead). The sandstorm and Set's breath push you back.</li>
+      <li>Have a stone sarcophagus built instead of a bomb, carry it deep into the tomb while protecting it, and lock Set inside.</li>
+      <li>If you also clear the remaining Greed, the campaign is complete.</li>
+    </ol>
+  </details>
+</section>
+
+<section id="esyalar">
+  <h2>Divine items</h2>
+  <p>There are four items. Each gives an ability that the monarch uses, and it also changes the troops you take along with the banner. When you use an item, nearby vagrants get scared. When they appear as a reward, picking them up costs 1 coin.</p>
+  <div class="art"><img class="spr" data-mw="440" data-mh="250" src="img/shop_item_bg.png" alt="Item-swap shop: a stone relief with four figures, carved into the rock" loading="lazy" onerror="this.remove()"></div>
+  <p><b>Getting an item on another island:</b> Once you have unlocked an item, you do not need to go back. At the item-swap shop in your kingdom (the relief with four figures carved into the rock, shown above) you pay 5 coins to switch between the items you have unlocked (no item, Staff, Scepter of Khonsu, Flail, Book). <span class="tag data">Data</span></p>
+  <p><b>When the shop appears:</b> It does not depend on castle level. The game code has two conditions: you must have unlocked at least one divine item during the campaign, and your kingdom must have an empty spot that fits the shop on the inner side of a wall of at least level one. It is not placed where there is no wall (or outside the wall). If there is no room, build a new wall further out and open up space inside; the shop appears as scaffolding and builders finish it. The same "room inside the wall" rule applies to the scythe and pike shops; the bow, hammer and javelin shops need no wall. <span class="tag data">Data</span></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Item</th><th>Ability</th><th>Cooldown</th><th>Numbers</th><th>Where from</th></tr></thead>
+      <tbody>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_staff.png" alt="" loading="lazy" onerror="this.remove()">Staff of Ra<br></td><td>Sends out sun rays and ignites the Greed it hits. <span class="tag ok">Official</span></td><td class="num">20 s</td><td>6 rays, range 16 units. The ray itself deals 0 damage; it ignites what it hits and the fire deals the damage.</td><td>Island A, reward of the Ra quest</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_sceptre.png" alt="" loading="lazy" onerror="this.remove()">Scepter of Khonsu<br></td><td>Moves your troops to another spot. <span class="tag ok">Official</span> Same mechanism as Heimdall's horn in Norse Lands: you drop one portal, then a second one; a passage opens between the two.</td><td class="num">1 s</td><td>2 portals at a time (entrance + exit).</td><td>Island C, reward of the Sobek quest</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_flail.png" alt="" loading="lazy" onerror="this.remove()">Flail of Anubis<br></td><td>Summons Anubis warriors from the sand and they fight for you. Makes Apesh rear up. <span class="tag ok">Official</span></td><td class="num">80 s</td><td>4 warriors, 14 HP each, they stay for 25 s.</td><td>Island B, in the enclosure if you protect Bata. If you killed Bata, on island F from the Anubis statue for 10 coins, after you defeat Apesh and destroy its cave.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/item_book.png" alt="" loading="lazy" onerror="this.remove()">Book of the Dead<br></td><td>Summons hands from the afterlife that hold enemies in place (like the petrification of the Medusa shield in Olympus). It also reveals the symbols of the Stones of Duat. <span class="tag ok">Official</span></td><td class="num">25 s</td><td>Range 8 units, hold time 40 s, at most 40 targets at once. The stone layer has 6 HP: a held enemy breaks free after taking that many hits.</td><td>Island G, 5 pages are collected and combined at the Plinth of the Dead</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Cooldowns and numbers are <span class="tag data">Data</span> (field names verified from the game code). Three items reuse mechanisms from older content: the Flail uses Hel's head, the Book uses the Medusa shield, the Scepter of Khonsu uses Heimdall's horn.</p>
+</section>
+
+<section id="binekler">
+  <h2>Mounts</h2>
+  <p>There are seven new mounts. Each mount falls into one of three types, and its type decides the effect of the banner. The developers named the types utility, fast and tactical; which group carries which name is a guess.</p>
+  <h3>Price and ability</h3>
+  <p>You first unlock the mount's spot with gems, then you pay coins to ride it.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Mount</th><th>Island</th><th>Unlock</th><th>Ride</th><th>Special ability</th><th>Banner group</th></tr></thead>
+      <tbody>
+        <tr><td>Warhorse</td><td>A</td><td class="num">2 gems</td><td class="num">8 coins</td><td>When it rears up, troops within 6 units take no damage for 12 s. Cooldown 20 s.</td><td>2 · extra HP</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/camel.png" alt="" loading="lazy" onerror="this.remove()">Camel</td><td>B</td><td class="num">2 gems</td><td class="num">4 coins</td><td>It spits <span class="tag ok">Official</span>. The game record has no ability component for the camel, only a spit animation and sound; so it is most likely a visual joke with no effect on combat <span class="tag guess">Guess</span>. Its real strength is its stamina: it almost never tires at a gallop.</td><td>1 · extra units</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/crocodile.png" alt="" loading="lazy" onerror="this.remove()">Crocodile</td><td>C</td><td class="num">3 gems</td><td class="num">10 coins</td><td>Lunges forward and bites (same mechanism as the wolf mount's attack). Cooldown 8 s, costs 0.5 stamina. The likeness of Sobek.</td><td>2 · extra HP</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/chariot.png" alt="" loading="lazy" onerror="this.remove()">Egyptian Chariot (Chariot)</td><td>D</td><td class="num">3 gems</td><td class="num">10 coins</td><td>Speed burst: about 1.7 times speed for 12 s. Cooldown 20 s. The fastest mount.</td><td>3 · speed</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/scarab.png" alt="" loading="lazy" onerror="this.remove()">Scarab</td><td>E</td><td class="num">3 gems</td><td class="num">12 coins</td><td>Produces coins: it drops 3 coins like the unicorn. Cooldown 45 s. The likeness of Khepri.</td><td>1 · extra units</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/blackcat.png" alt="" loading="lazy" onerror="this.remove()">Large Black Cat</td><td>F</td><td class="num">2 gems</td><td class="num">8 coins</td><td>Speed burst: 15 s, about 2 times at first, then it drops to 1.6 times. Cooldown 30 s. It speeds up in forest. The likeness of Bastet.</td><td>3 · speed</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/scorpion.png" alt="" loading="lazy" onerror="this.remove()">Scorpion</td><td>G</td><td class="num">2 gems</td><td class="num">8 coins</td><td>Leaps and strikes: physical damage 2, cooldown 8 s, costs 0.8 stamina. It is behind a closed cave entrance, and you have to open the entrance first. The likeness of Serket.</td><td>2 · extra HP</td></tr>
+        <tr><td><img class="spr" data-mw="120" data-mh="56" src="img/skeletonhorse.png" alt="" loading="lazy" onerror="this.remove()">Skeleton Horse</td><td>G</td><td class="num">free</td><td class="num">10 coins</td><td>It has no active ability but it never tires: it uses no stamina at a gallop.</td><td>1 · extra units</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Speed and stamina</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Mount</th><th>Walk</th><th>Gallop</th><th>Speed in forest</th><th>Drain at gallop</th><th>Recovery while walking</th><th>Recovery while standing</th><th>Fed duration</th></tr></thead>
+      <tbody>
+        <tr><td>Regular horse (baseline)</td><td class="num">2.0</td><td class="num">3.6</td><td class="num">×0.80</td><td class="num">0.08</td><td class="num">0.05</td><td class="num">0.20</td><td class="num">48 s</td></tr>
+        <tr><td>Warhorse</td><td class="num">2.0</td><td class="num">3.0</td><td class="num">×0.92</td><td class="num">0.10</td><td class="num">0.05</td><td class="num">0.15</td><td class="num">32 s</td></tr>
+        <tr><td>Camel</td><td class="num">2.0</td><td class="num">3.0</td><td class="num">×0.90</td><td class="num">0.03</td><td class="num">0.10</td><td class="num">0.20</td><td class="num">32 s</td></tr>
+        <tr><td>Crocodile</td><td class="num">2.2</td><td class="num">3.6</td><td class="num">×1.00</td><td class="num">0.15</td><td class="num">0.05</td><td class="num">0.15</td><td class="num">20 s</td></tr>
+        <tr><td>Egyptian Chariot</td><td class="num">1.8</td><td class="num">4.4</td><td class="num">×0.75</td><td class="num">0.05</td><td class="num">0.10</td><td class="num">0.15</td><td class="num">24 s</td></tr>
+        <tr><td>Scarab</td><td class="num">1.5</td><td class="num">3.6</td><td class="num">×0.80</td><td class="num">0.08</td><td class="num">0.03</td><td class="num">0.15</td><td class="num">48 s</td></tr>
+        <tr><td>Large Black Cat</td><td class="num">2.0</td><td class="num">3.8</td><td class="num">×1.20</td><td class="num">0.16</td><td class="num">0.10</td><td class="num">0.20</td><td class="num">38 s</td></tr>
+        <tr><td>Scorpion</td><td class="num">1.8</td><td class="num">3.0</td><td class="num">×0.90</td><td class="num">0.08</td><td class="num">0.05</td><td class="num">0.15</td><td class="num">48 s</td></tr>
+        <tr><td>Skeleton Horse</td><td class="num">2.0</td><td class="num">3.2</td><td class="num">×0.90</td><td class="num">0</td><td class="num">0</td><td class="num">0.40</td><td class="num">60 s</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">For drain, a smaller number means a longer gallop; for recovery, a bigger number means faster rest. Fed duration is how long the mount can run without tiring after it has grazed. Numbers and column names are from the game record and code <span class="tag data">Data</span>. Which of the developers' "utility / fast / tactical" names belongs to which group is a guess, though: 1 utility, 2 tactical, 3 fast <span class="tag guess">Guess</span>.</p>
+</section>
+
+<section id="sancak">
+  <h2>Banner system</h2>
+  <p>When you pick up the banner and carry it, troops follow you. In the new system two things change the result: the divine item you hold decides which units come, and the type of your mount decides the buff they get. <span class="tag ok">Official</span> You take the banner from the banner pole at the border, and the herald shows which formation will come. <span class="tag data">Data</span></p>
+
+  <h3>Item: which units come</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Item you hold</th><th>Archer</th><th>Javelineer</th><th>Pikeman</th><th>Builder</th></tr></thead>
+      <tbody>
+        <tr><td>No item (standard)</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>Staff of Ra</td><td class="num">3</td><td class="num">1</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>Flail of Anubis</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="num">0</td></tr>
+        <tr><td>Book of the Dead</td><td class="num">1</td><td class="num">1</td><td class="num">3</td><td class="num">0</td></tr>
+        <tr><td>Scepter of Khonsu</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td class="num">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The table comes from the formation record in the game file, and the unit types were matched to their names in the game code <span class="tag data">Data</span>. The numbers show how many slots of that type open; for a slot to fill, you need an idle soldier of that type.</p>
+
+  <h3>Mount type: which buff</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Mount group</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Camel · Scarab · Skeleton Horse</td><td>The number of units you take with you goes up.</td></tr>
+        <tr><td>Crocodile · Warhorse · Scorpion</td><td>+2 HP for troops.</td></tr>
+        <tr><td>Chariot · Large Black Cat</td><td>Movement speed 1.5 times; attack speed and work speed also go up.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Buff records: extra HP +2, movement speed ×1.5, attack cooldown reduction, work speed. <span class="tag data">Data</span> 4 items × 3 mount groups = 12 combinations; trying them all gives the "Master of the Banner" achievement.</p>
+</section>
+
+<section id="hermitler">
+  <h2>Hermits</h2>
+  <p>Every island has one hermit, seven in total. Six are familiar from earlier content, the Demolisher is new. You unlock the cabin with gems; to take the hermit on your mount you pay 1 more coin. To use the ability, you take the hermit next to the relevant structure and pay for the upgrade.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Hermit</th><th>Island</th><th>Unlock</th><th>Ability</th></tr></thead>
+      <tbody>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_stable.png" alt="" loading="lazy" onerror="this.remove()">Stable hermit (Horsekeeper)</td><td>A · Ra</td><td class="num">1 gem</td><td>Turns a farm into a stable. The mounts you have unlocked wait in the stable and you switch between them.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_horn.png" alt="" loading="lazy" onerror="this.remove()">Horn hermit (Horn)</td><td>B · Bata</td><td class="num">1 gem</td><td>Adds a horn to a wall. When you have the horn blown, the soldiers outside fall back behind that wall.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_baker.png" alt="" loading="lazy" onerror="this.remove()">Baker</td><td>C · Sobek</td><td class="num">3 gems</td><td>Turns a tower into a bakery. You pay to bake bread, and the bread draws vagrants from the forest to the kingdom.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_ballista.png" alt="" loading="lazy" onerror="this.remove()">Ballista</td><td>D · Sphinx</td><td class="num">3 gems</td><td>Turns a tower into a ballista tower. The giant bolt pierces through the crowd.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_demolisher.png" alt="" loading="lazy" onerror="this.remove()">Demolisher · new</td><td>E · Osiris-Isis</td><td class="num">3 gems</td><td>Dismantles a building or defense you built and gives back part of what you paid. <span class="tag ok">Official</span> The refund rate was not found in the record.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_knight.png" alt="" loading="lazy" onerror="this.remove()">Knight</td><td>F · Anubis-Apesh</td><td class="num">3 gems</td><td>Turns a tower into a knight tower. You gain an extra knight with a retinue.</td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="60" src="img/hermit_fire.png" alt="" loading="lazy" onerror="this.remove()">Fire</td><td>G · Set</td><td class="num">3 gems</td><td>Turns a tower into a fire tower. The archers in the tower shoot flaming arrows, and an oil pot is thrown that leaves a burning pool.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Island pairings and gem prices are <span class="tag data">Data</span>. The abilities of the old hermits are written as they were in the earlier content of the series and were not verified one by one in Pharaoh Lands; the coin cost of the tower upgrades could not be extracted from the record either.</p>
+</section>
+
+<section id="guclendirmeler">
+  <h2>Buffs: what each one does</h2>
+  <p>The game has five separate sources that strengthen your troops and your kingdom. All of them in one place:</p>
+
+  <h3>Statues</h3>
+  <p>You first unlock a statue with gems, then you activate it by paying coins. It has three charge indicators on it. The effect is not permanent: at the start of every day the game lowers the statue's remaining days, and when the time runs out the buff goes out and you have to pay coins again. The effect applies to all the relevant units on that island. <span class="tag data">Data</span></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Statue</th><th>Island</th><th>Unlock</th><th>Activate</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Archer</td><td>1 · Ra</td><td class="num">3 gems</td><td class="num">10 coins</td><td><b>Archer buff:</b> archers fire a "perfect shot" and arrows do not miss the target (the buffed shot has its own sound). The basis of wall defense, and the first statue to unlock.</td></tr>
+        <tr><td>Pikeman</td><td>2 · Bata</td><td class="num">2 gems</td><td class="num">9 coins</td><td><b>Pikeman buff:</b> pikes break later. A pike has 30 uses; while the statue is active, each hit has a 50 percent chance of not spending a use.</td></tr>
+        <tr><td>Farmer</td><td>3 · Sobek</td><td class="num">1 gem</td><td class="num">7 coins</td><td><b>Farmer buff:</b> each farmhouse can open 2 more fields (4 instead of 2 on a level 1 farm, 6 instead of 4 on level 2). More farmers, more coins; no effect on combat.</td></tr>
+        <tr><td>Builder</td><td>4 · Sphinx</td><td class="num">3 gems</td><td class="num">9 coins</td><td><b>Builder (mason) buff:</b> the maximum HP of walls goes up to 1.3 times. Most valuable on islands with a portal close by.</td></tr>
+        <tr><td><img class="spr" data-mw="54" data-mh="72" src="img/statue_javelin.png" alt="" loading="lazy" onerror="this.remove()">Javelineer · new</td><td>5 · Osiris-Isis</td><td class="num">2 gems</td><td class="num">9 coins</td><td><b>Javelineer buff:</b> the game code uses this statue in the javelineer's target selection and melee damage; its numerical effect could not be worked out.</td></tr>
+        <tr><td>Knight</td><td>6 · Anubis-Apesh</td><td class="num">2 gems</td><td class="num">9 coins</td><td><b>Knight buff:</b> the sword swing interval drops from 1.2 seconds to 0.9 seconds (it hits about 25 percent more often) and the coins a knight can carry go up to 15. A knight drops one coin with every hit it takes, so this means more HP.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Islands, costs and effects are from the game record and code <span class="tag data">Data</span>. The effect of the archer and javelineer statues was seen in the code but could not be put into numbers.</p>
+
+  <h3>Banner buffs</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Buff</th><th>Who gives it</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>Extra units</td><td>Camel · Scarab · Skeleton Horse</td><td>The number of troops you take with the banner goes up. The most useful one in a portal raid.</td></tr>
+        <tr><td>Extra HP</td><td>Crocodile · Warhorse · Scorpion</td><td>+2 HP for every troop following you. A javelineer's own HP is 2, so this means twice the durability. For long fights.</td></tr>
+        <tr><td>Movement speed</td><td>Chariot · Large Black Cat</td><td>Troops walk 1.5 times as fast. They catch up with you sooner, and you get there and back before sunset.</td></tr>
+        <tr><td>Attack speed</td><td>Chariot · Large Black Cat</td><td>The attack cooldown of your troops gets shorter, so they hit / throw more often. The rate is not clear in the record.</td></tr>
+        <tr><td>Work speed</td><td>Chariot · Large Black Cat</td><td>The builders with you work faster (the work multiplier in the record is 0.15; exactly how it is applied could not be worked out). It matters with the builders that come with the Scepter of Khonsu.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Banner buffs last as long as you carry the banner, with no time limit. Which item brings which unit is in the <a href="#sancak" style="color:var(--turq)">Banner</a> section. Numbers are <span class="tag data">Data</span>.</p>
+
+  <h3>From mount abilities</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Buff</th><th>Mount</th><th>Duration / cooldown</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>No damage taken</td><td>Warhorse</td><td class="num">12 s / 20 s</td><td>When it rears up, nearby troops (within about 6 units) take no damage at all for 12 seconds. Use it the moment the wave hits the walls.</td></tr>
+        <tr><td>Speed burst</td><td>Chariot</td><td class="num">12 s / 20 s</td><td>About 1.7 times speed. For escapes and long trips.</td></tr>
+        <tr><td>Speed burst</td><td>Large Black Cat</td><td class="num">15 s / 30 s</td><td>About 2 times at first, then 1.6 times speed.</td></tr>
+        <tr><td>Coin production</td><td>Scarab</td><td class="num">45 s</td><td>Drops 3 coins. Slow but steady income.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Divine blessing and curse</h3>
+  <ul>
+    <li><b>Ra's light:</b> When the Ra quest is done, the long nights go back to normal. The biggest relief, and it affects all islands.</li>
+    <li><b>Anubis' blessing:</b> If you protected Bata, once a day at the statue on island 6 you give 1 coin and get 4 coins.</li>
+    <li><b>Anger of Anubis:</b> If you killed Bata, the opposite effect: Anubis warriors attack until island 6 is cleared.</li>
+  </ul>
+
+  <h3>Technology and castle</h3>
+  <ul>
+    <li><b>Stone</b> (island 3 or 4, 10 coins): wooden walls and towers can be upgraded to stone, and the next castle levels unlock.</li>
+    <li><b>Iron</b> (island 6, 20 coins): the top wall, tower and castle level.</li>
+    <li><b>Castle upgrades:</b> 3, 6, 9, 12, 15, 18 and 20 coins in order. The first four need no technology; 15 and 18 need stone, 20 needs iron.</li>
+    <li><b>Wall upgrades:</b> building costs 1, then 3, 5, 8 and 12 coins. 5 and 8 need stone, 12 needs iron. The inside of stone walls counts as "stone age" and the inside of an iron wall as "iron age"; some shops only settle inside walls of that age.</li>
+    <li><b>Hermit upgrades:</b> they turn towers into a bakery, ballista, knight or fire tower; details are in the <a href="#hermitler" style="color:var(--turq)">Hermits</a> section.</li>
+  </ul>
+</section>
+
+<section id="fiyatlar">
+  <h2>Price list</h2>
+  <p>Mount and hermit prices are in their own tables. The rest of the payments are here. <span class="tag data">Data</span></p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>What</th><th>Island</th><th>Cost</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Bata pillar</td><td>B</td><td class="num">20 coins × 2</td><td>When both are raised, Bata is protected.</td></tr>
+        <tr><td>Killing Bata</td><td>B</td><td class="num">+60 coins</td><td>A gain. Bata has 40 HP. A curse in return.</td></tr>
+        <tr><td>Sobek sunken pillar</td><td>C</td><td class="num">10 coins × 3</td><td>When all three are raised, the canals fill.</td></tr>
+        <tr><td>Quarry</td><td>C or D</td><td class="num">10 coins</td><td>Unlocks stone technology.</td></tr>
+        <tr><td>Iron mine</td><td>F</td><td class="num">20 coins</td><td>Unlocks iron technology.</td></tr>
+        <tr><td>Greed Marketplace</td><td>D</td><td class="num">10 coins</td><td>What it gives is not verified.</td></tr>
+        <tr><td>Statues (unlock)</td><td>A–F</td><td class="num">1–3 gems</td><td>Archer 3, pikeman 2, farmer 1, builder 3, javelineer 2, knight 2.</td></tr>
+        <tr><td>Statue activation</td><td>A–F</td><td class="num">7–10 coins</td><td>Archer 10, farmer 7, the others 9. You pay again when it expires.</td></tr>
+        <tr><td>Wall</td><td>all</td><td class="num">1 / 3 / 5 / 8 / 12 coins</td><td>Building costs 1, then the upgrades in order. The 5 and 8 coin steps need stone, the 12 coin step needs iron.</td></tr>
+        <tr><td>Castle</td><td>all</td><td class="num">3 / 6 / 9 / 12 / 15 / 18 / 20 coins</td><td>The 15 and 18 coin steps need stone, the 20 coin step needs iron.</td></tr>
+        <tr><td>Anubis' blessing</td><td>F</td><td class="num">1 coin</td><td>Scatters 4 coins in return, once a day. Only if you protected Bata.</td></tr>
+        <tr><td>Flail (from the Anubis statue)</td><td>F</td><td class="num">10 coins</td><td>Only if you killed Bata, after you defeat Apesh and destroy its cave.</td></tr>
+        <tr><td>Key of Duat dial</td><td>G</td><td class="num">1 coin</td><td>Per turn. 4 dials, 4 symbols each.</td></tr>
+        <tr><td>Picking up a reward item</td><td>A, B, C, G</td><td class="num">1 coin</td><td>Staff, Flail, Scepter of Khonsu, Book.</td></tr>
+        <tr><td>Javelin (javelin shop)</td><td>all</td><td class="num">2 coins</td><td>The shop holds at most 4 javelins.</td></tr>
+        <tr><td>Pike (pike shop)</td><td>all</td><td class="num">2 coins</td><td></td></tr>
+        <tr><td>Taking a hermit on your mount</td><td>all</td><td class="num">1 coin</td><td></td></tr>
+        <tr><td>Item-swap shop</td><td>all</td><td class="num">5 coins</td><td>Each payment switches to the next one among the items you have unlocked.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Gems come from the gem chests on each island: 1 chest each on A and B, 3 chests each on the other islands. Unlocking all mounts, hermits and statues takes 47 gems in total (mounts 17, hermits 17, statues 13).</p>
+</section>
+
+<section id="birimler">
+  <h2>Units and statues</h2>
+  <h3>Javelineer · new</h3>
+  <div class="art"><img class="spr" data-mw="80" data-mh="70" src="img/javelineer.png" alt="" loading="lazy" onerror="this.remove()"> <img class="spr" data-mw="240" data-mh="120" src="img/shop_javelin.png" alt="" loading="lazy" onerror="this.remove()"></div>
+  <ul>
+    <li>You turn a peasant into a javelineer by buying a javelin from the javelin shop (2 coins each), just like a bow or a hammer. <span class="tag data">Data</span></li>
+    <li>Its job is to defend the sky and bring down big enemies: flying Greed, giants and bosses. <span class="tag ok">Official</span></li>
+    <li>It can also hit a Lurker hiding in a tree.</li>
+    <li>The number of javelins that can be thrown at one target at the same time is limited. After throwing its javelin, it has to get a new one. <span class="tag data">Data</span></li>
+    <li>There is an upper limit on how many javelineers can board the boat.</li>
+  </ul>
+  <h3>Pikeman</h3>
+  <p>It exists in Egypt too and is recommended for defending the settlement. A standard part of the banner formation.</p>
+  <h3>Statues</h3>
+  <p>Archer (A), pikeman (B), farmer (C), builder (D), javelineer (E, new), knight (F). The final island has no statue. What they do is in the <a href="#guclendirmeler" style="color:var(--turq)">Buffs</a> section.</p>
+</section>
+
+<section id="dusmanlar">
+  <h2>Enemies</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Enemy</th><th>Where</th><th>What is known</th></tr></thead>
+      <tbody>
+        <tr><td><img class="spr" data-mw="60" data-mh="48" src="img/lurker.png" alt="" loading="lazy" onerror="this.remove()">Lurker</td><td>Trees</td><td>1 HP. It climbs a tree and lies in ambush, and it is a threat by day too. The dog notices a nearby Lurker. A javelineer can hit it while it is in the tree. Cutting down trees reduces its hiding places <span class="tag guess">Guess</span></td></tr>
+        <tr><td><img class="spr" data-mw="60" data-mh="80" src="img/anubis_enemy.png" alt="" loading="lazy" onerror="this.remove()">Anubis warrior</td><td>Everywhere if you are cursed</td><td>The enemy kind has 10 HP. If you kill Bata, they come with the Anger of Anubis. The ones you summon with the Flail (14 HP) fight on your side.</td></tr>
+        <tr><td><img class="spr" data-mw="152" data-mh="70" src="img/apesh.png" alt="" loading="lazy" onerror="this.remove()">Apesh</td><td>Island F</td><td>175 HP. The turtle god, on the same side as the Greed. It pulls into its shell, hits walls and scares nearby soldiers. The more damage it takes, the more likely it is to rear up.</td></tr>
+        <tr><td>Corrupted Sphinx</td><td>Island D</td><td>It wakes up together with the blood moon when the riddle is solved.</td></tr>
+        <tr><td>Set</td><td>Island G</td><td>God of chaos, the finale. Set is not killed but locked in the sarcophagus.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">HP values are <span class="tag data">Data</span>. Vultures flock to carcasses; they have not been seen to be a threat.</p>
+</section>
+
+<section id="dunya">
+  <h2>World and new mechanics</h2>
+  <ul>
+    <li><b>Long night:</b> Nights are long at the start of the campaign. Once Ra is restored, the day-night balance returns. <span class="tag ok">Official</span></li>
+    <li><b>Drought:</b> Drought takes the place of winter. Farmers can harvest from cacti during the drought. <span class="tag ok">Official</span></li>
+    <li><b>Choice and consequence:</b> The Bata decision affects the rest of the campaign: the blessing and the Flail, or coins and the curse.</li>
+    <li><b>Hathor's coin purse:</b> An altar on island E. What it gives is not verified.</li>
+    <li><b>Greed Marketplace:</b> On island D. What it sells is not verified.</li>
+    <li><b>Duat:</b> The realm of the dead that you enter on the final island once the key is solved. The sandstorm makes it hard to see and move.</li>
+    <li><b>Wildlife:</b> Antelope instead of deer. The trees are acacia, palm, cypress and sycamore fig.</li>
+    <li><b>Monarch skins:</b> Egyptian king, queen and mummy.<br><img style="display:inline-block" class="spr" data-mw="40" data-mh="64" src="img/pharaoh.png" alt="" loading="lazy" onerror="this.remove()"> <img class="spr" data-mw="40" data-mh="64" src="img/queen.png" alt="" loading="lazy" onerror="this.remove()"> <img class="spr" data-mw="40" data-mh="64" src="img/mummy.png" alt="" loading="lazy" onerror="this.remove()"></li>
+  </ul>
+</section>
+
+<section id="basarimlar">
+  <h2>Achievements</h2>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Achievement</th><th>How to get it</th></tr></thead>
+      <tbody>
+        <tr><td>Reflecting the Divine</td><td>Bring the day-night balance back to the world (Ra).</td></tr>
+        <tr><td>The Price of Blood</td><td>Kill Bata: you gain coins and you get cursed.</td></tr>
+        <tr><td>Divine Inheritance</td><td>Protect Bata: Anubis blesses you with his divine item.</td></tr>
+        <tr><td>Tides of Abundance</td><td>Repair the waterways on Sobek's island.</td></tr>
+        <tr><td>A Corrupted Wisdom</td><td>Find the Sphinx corrupted by the Greed.</td></tr>
+        <tr><td>Sibling Spouses</td><td>Reunite Osiris and Isis.</td></tr>
+        <tr><td>The Ruined Shell</td><td>Defeat Apesh.</td></tr>
+        <tr><td>End of Chaos</td><td>Defeat Set.</td></tr>
+        <tr><td>Death from Below</td><td>With a javelineer, kill a Lurker in a tree and bring down a flying enemy.</td></tr>
+        <tr><td>Master of the Banner</td><td>Use all 12 combinations of mount type and divine item.</td></tr>
+        <tr><td>Pharaoh Lands Reborn</td><td>Clear the Greed from all of the Pharaoh Lands.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The Price of Blood and Divine Inheritance cannot both be earned in the same campaign; you need two separate campaigns for the two. <span class="tag guess">Guess</span></p>
+</section>
+
+<section id="bilinmeyenler">
+  <h2>Unknowns: things to check while playing</h2>
+  <ul>
+    <li>Is the camel's spit really only visual?</li>
+    <li>What percentage of what you paid does the Demolisher hermit give back?</li>
+    <li>The coin cost of the hermit tower upgrades.</li>
+    <li>The numerical effect of the javelineer statue; how many days a statue effect lasts.</li>
+    <li>Exactly which islands are the 5 pages of the Book of the Dead on?</li>
+    <li>How is the Scorpion's closed cave entrance opened?</li>
+    <li>At which castle level does the pike shop enter the queue?</li>
+    <li>Do the numbers in the banner table match the game exactly?</li>
+    <li>Where does the Greed come from on island A, and is there a normal portal?</li>
+    <li>What do Hathor's coin purse and the Greed Marketplace do?</li>
+    <li>Do the speed, cooldown and HP numbers in the tables match the game exactly?</li>
+    <li>Is the symbol solution of the Key of Duat the same every campaign, or random?</li>
+  </ul>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    This page is fan-made; it is not affiliated with Raw Fury or Aurora Punks. Kingdom Two Crowns and all content belonging to the game are the property of Raw Fury. Sources:
+    <a href="https://store.steampowered.com/app/4742120/">Steam store page</a>,
+    <a href="https://store.steampowered.com/news/app/701160">Steam announcements</a> (8 October, 12 November, 25 November, 1 December 2026)
+    and the hint / achievement texts and island data in version 2.4.6 of the game. Last updated: 1 December 2026.
+  </div>
+</footer>
