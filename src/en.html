@@ -35,16 +35,16 @@
   <div class="scroll">
     <table>
       <thead>
-        <tr><th>Island</th><th>God / quest</th><th>Mount</th><th>Hermit</th><th>Statue</th><th>Portal</th><th>Gem chest</th></tr>
+        <tr><th>Island</th><th>God / quest</th><th>Mount</th><th>Hermit</th><th>Statue</th><th>Portal</th><th>Gems</th></tr>
       </thead>
       <tbody>
-        <tr><td>A · Island 1</td><td>Ra</td><td>Warhorse</td><td>Stable hermit (Horsekeeper)</td><td>Archer</td><td class="num">none*</td><td class="num">1</td></tr>
-        <tr><td>B · Island 2</td><td>Bata (bull)</td><td>Camel</td><td>Horn hermit (Horn)</td><td>Pikeman</td><td class="num">2</td><td class="num">1</td></tr>
-        <tr><td>C · Island 3</td><td>Sobek</td><td>Crocodile</td><td>Baker</td><td>Farmer</td><td class="num">4</td><td class="num">3</td></tr>
-        <tr><td>D · Island 4</td><td>Sphinx</td><td>Egyptian Chariot + dog</td><td>Ballista</td><td>Builder</td><td class="num">4</td><td class="num">3</td></tr>
-        <tr><td>E · Island 5</td><td>Osiris and Isis</td><td>Scarab</td><td>Demolisher · new</td><td>Javelineer · new</td><td class="num">5</td><td class="num">3</td></tr>
-        <tr><td>F · Island 6</td><td>Anubis and Apesh</td><td>Large Black Cat</td><td>Knight</td><td>Knight</td><td class="num">6</td><td class="num">3</td></tr>
-        <tr><td>G · Island 7</td><td>Set (finale)</td><td>Scorpion + Skeleton Horse</td><td>Fire</td><td>none</td><td class="num">6</td><td class="num">3</td></tr>
+        <tr><td>A · Island 1</td><td>Ra</td><td>Warhorse</td><td>Stable hermit (Horsekeeper)</td><td>Archer</td><td class="num">none*</td><td class="num">2 gems</td></tr>
+        <tr><td>B · Island 2</td><td>Bata (bull)</td><td>Camel</td><td>Horn hermit (Horn)</td><td>Pikeman</td><td class="num">2</td><td class="num">3 gems</td></tr>
+        <tr><td>C · Island 3</td><td>Sobek</td><td>Crocodile</td><td>Baker</td><td>Farmer</td><td class="num">4</td><td class="num">9 gems</td></tr>
+        <tr><td>D · Island 4</td><td>Sphinx</td><td>Egyptian Chariot + dog</td><td>Ballista</td><td>Builder</td><td class="num">4</td><td class="num">8 gems</td></tr>
+        <tr><td>E · Island 5</td><td>Osiris and Isis</td><td>Scarab</td><td>Demolisher · new</td><td>Javelineer · new</td><td class="num">5</td><td class="num">7 gems</td></tr>
+        <tr><td>F · Island 6</td><td>Anubis and Apesh</td><td>Large Black Cat</td><td>Knight</td><td>Knight</td><td class="num">6</td><td class="num">9 gems</td></tr>
+        <tr><td>G · Island 7</td><td>Set (finale)</td><td>Scorpion + Skeleton Horse</td><td>Fire</td><td>none</td><td class="num">6</td><td class="num">9 gems</td></tr>
       </tbody>
     </table>
   </div>
@@ -564,7 +564,7 @@
     <figure><img class="spr" data-mw="220" data-mh="120" src="img/shop_javelin.png" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Javelin shop</figcaption></figure>
     <figure><img class="spr" data-mw="222" data-mh="120" src="img/shop_pike.png" alt="" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Pike shop</figcaption></figure>
   </div>
-  <p class="note">Gems come from the gem chests on each island: 1 chest each on A and B, 3 chests each on the other islands. Unlocking all mounts, hermits and statues takes 47 gems in total (mounts 17, hermits 17, statues 13).</p>
+  <p class="note">Gems come from the gem chests on each island: 1 chest each on A and B, 3 chests each on the other islands. Unlocking all mounts, hermits and statues takes 47 gems in total (mounts 17, hermits 17, statues 13). The gems on the islands also add up to exactly 47: 2, 3, 9, 8, 7, 9 and 9 in order. So to unlock everything you need to find every chest on every island.</p>
 </section>
 
 <section id="birimler">
@@ -615,6 +615,33 @@
 
 <section id="dunya">
   <h2>World and new mechanics</h2>
+  <h3>Seasons: what happens on which day</h3>
+  <p>A year lasts 64 days. Each season is made of a few quiet days, then a blood moon day (the boss wave) and, in the early years, one recovery day. Winter is a drought in this DLC.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Season</th><th>Length</th><th>Days in year 1</th><th>Blood moon in year 1</th></tr></thead>
+      <tbody>
+        <tr><td>Spring</td><td class="num">16 days</td><td class="num">1–16</td><td class="num">day 15</td></tr>
+        <tr><td>Summer</td><td class="num">22 days</td><td class="num">17–38</td><td class="num">day 37</td></tr>
+        <tr><td>Autumn</td><td class="num">16 days</td><td class="num">39–54</td><td class="num">day 53</td></tr>
+        <tr><td>Winter (drought)</td><td class="num">10 days</td><td class="num">55–64</td><td class="num">day 63</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Season lengths stay the same every year, but blood moons get more frequent:</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Year</th><th>Spring</th><th>Summer</th><th>Autumn</th><th>Winter</th><th>Recovery day</th></tr></thead>
+      <tbody>
+        <tr><td>1–3</td><td class="num">1 blood moon</td><td class="num">1</td><td class="num">1</td><td class="num">1</td><td>yes</td></tr>
+        <tr><td>4</td><td class="num">2 blood moons</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td>yes</td></tr>
+        <tr><td>5–7</td><td class="num">2 blood moons</td><td class="num">2</td><td class="num">2</td><td class="num">1</td><td>no</td></tr>
+        <tr><td>8</td><td class="num">3 blood moons</td><td class="num">3</td><td class="num">3</td><td class="num">2</td><td>no</td></tr>
+        <tr><td>9</td><td class="num">4 blood moons</td><td class="num">4</td><td class="num">4</td><td class="num">2</td><td>no</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Season lengths and blood moon counts are from the game record <span class="tag data">Data</span>. That the year starts with spring and that days run on a single counter across the campaign follows the earlier games in the series and was not verified for this DLC <span class="tag guess">Guess</span>. The record also has a separate row for year 10 that cuts every season to 7 days; when it applies could not be worked out.</p>
   <ul>
     <li><b>Long night:</b> Nights are long at the start of the campaign. Once Ra is restored, the day-night balance returns. <span class="tag ok">Official</span></li>
     <li><b>Drought:</b> Drought takes the place of winter. Farmers can harvest from cacti during the drought. <span class="tag ok">Official</span></li>
