@@ -27,4 +27,8 @@ This writes `index.html` (the published page). `src/tr.html` and `src/en.html` h
 
 ## Disclaimer
 
-Fan-made. Not affiliated with or endorsed by Raw Fury or Aurora Punks. *Kingdom Two Crowns* and all game content belong to their owners. This repository contains no game assets; screenshots on the page are loaded from the Steam store.
+Unofficial, non-commercial fan site. Not affiliated with, endorsed or approved by Raw Fury or Aurora Punks. *Kingdom Two Crowns* and all game content belong to Raw Fury.
+
+The small game images in `img/` (mount, item, hermit and monument sprites) are Raw Fury's property and are used here under the [Kingdom Fan Content Policy](https://kingdomthegame.com/fan-content-policy/) to illustrate the wiki. They are not covered by any license of this repository and will be removed on request. The game's logo is not included; the cover image and screenshots are loaded from the Steam store.
+
+Get the game: [Kingdom Two Crowns: Pharaoh Lands on Steam](https://store.steampowered.com/app/4742120/).
